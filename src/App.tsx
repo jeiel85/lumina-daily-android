@@ -323,7 +323,9 @@ export default function App() {
       const historyRef = collection(db, 'users', userUid, 'history');
       const q = query(historyRef, orderBy('createdAt', 'desc'), limit(20));
       unsubscribeHistory = onSnapshot(q, (snapshot) => {
-        attempt = 0;
+        // 재구독마다 로컬 캐시 스냅샷이 먼저 올 수 있다. 그것을 복구로 보면 재시도 횟수가 계속 0으로
+        // 돌아가 3회 제한에 닿지 않고 무한 재구독하므로, 서버에서 온 스냅샷일 때만 횟수를 초기화한다.
+        if (!snapshot.metadata.fromCache) attempt = 0;
         const quotes = snapshot.docs.map(doc => ({
           id: doc.id,
           ...doc.data()
