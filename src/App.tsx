@@ -26,6 +26,8 @@ import { Quote, UserSettings } from './types';
 import { THEMES, THEME_SEED_POOLS, CARD_BACKGROUNDS, CARD_STYLES, LANGUAGES } from './constants';
 import { pickTodayQuote, pickQuotesForNotifications, canChangeTimeToday, markTimeChanged, poolSize, maybeRefreshRemoteQuotes, findById, formatDate, markQuoteSeen, rememberTodayQuote, saveScheduledNotificationQuotes } from './utils/quotePool';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { withRetry, fetchWithRetry, isRetryableError, backoffDelay, errorMessageKey } from './utils/retry';
+import { useOnlineStatus } from './utils/useOnlineStatus';
 import { QuoteCard } from './components/QuoteCard';
 import { HistoryItem } from './components/HistoryItem';
 import { HistorySkeleton } from './components/HistorySkeleton';
@@ -51,7 +53,7 @@ const trackActionForReview = async () => {
 };
 
 // Import icons
-import { Bell, Clock, History as HistoryIcon, Home, Settings as SettingsIcon, Sparkles, RefreshCw, ExternalLink, Download, Image as ImageIcon, ChevronRight, Globe, Palette, BookOpen, Type, Sun, Moon, Monitor, X } from 'lucide-react';
+import { AlertCircle, Bell, Clock, History as HistoryIcon, Home, Settings as SettingsIcon, Sparkles, RefreshCw, ExternalLink, Download, Image as ImageIcon, ChevronRight, Globe, Palette, BookOpen, Type, Sun, Moon, Monitor, X } from 'lucide-react';
 import { LocalNotifications } from '@capacitor/local-notifications';
 
 // 미리 예약해 둘 일일 알림 일수. 앱을 매일 안 열어도 한동안 명언 알림이 끊기지 않도록
@@ -91,6 +93,10 @@ export default function App() {
   const [isMobileOrTablet, setIsMobileOrTablet] = useState(false);
   const [isTabletViewport, setIsTabletViewport] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // 기록 목록 구독이 끝내 실패했을 때 보여줄 안내와, '다시 시도'로 재구독을 일으키는 키 (#246)
+  const [historyError, setHistoryError] = useState<string | null>(null);
+  const [historyRetryKey, setHistoryRetryKey] = useState(0);
+  const isOnline = useOnlineStatus();
   const [inAppNotification, setInAppNotification] = useState<{ title: string; body: string } | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [pendingQuoteId, setPendingQuoteId] = useState<string | null>(null);
@@ -162,7 +168,8 @@ export default function App() {
           where('poolQuoteId', '==', quoteId),
           limit(1)
         );
-        const snap = await getDocs(q);
+        // 읽기만 재시도한다. 아래 addDoc(쓰기)은 SDK가 자체 재전송하므로 다시 부르면 중복 문서가 생길 수 있다.
+        const snap = await withRetry(() => getDocs(q));
 
         if (!snap.empty) {
           const docSnap = snap.docs[0];
@@ -210,7 +217,6 @@ export default function App() {
   // Auth & Data Listener with optimized subscriptions
   useEffect(() => {
     let unsubscribeSettings: (() => void) | null = null;
-    let unsubscribeHistory: (() => void) | null = null;
     let isSubscribed = true; // Flag to prevent state updates after unmount
 
     const unsubscribeAuth = onAuthStateChanged(auth, (firebaseUser) => {
@@ -272,24 +278,7 @@ export default function App() {
           try { handleFirestoreError(err, OperationType.GET, `users/${firebaseUser.uid}`, firebaseUser); } catch { /* logged */ }
         });
 
-        // 2. History Listener
-        const historyRef = collection(db, 'users', firebaseUser.uid, 'history');
-        const q = query(historyRef, orderBy('createdAt', 'desc'), limit(20));
-        unsubscribeHistory = onSnapshot(q, (snapshot) => {
-          const quotes = snapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data()
-          })) as Quote[];
-          setHistory(quotes);
-          setIsHistoryLoading(false);
-          if (quotes.length > 0 && !currentQuote) {
-            setCurrentQuote(quotes[0]);
-          }
-        }, (err) => {
-          // 에러 시에도 스켈레톤이 영구히 멈추지 않도록 로딩 상태 해제 후 기록
-          setIsHistoryLoading(false);
-          try { handleFirestoreError(err, OperationType.LIST, `users/${firebaseUser.uid}/history`, firebaseUser); } catch { /* logged */ }
-        });
+        // 2. History Listener — 재시도·에러 안내를 위해 아래 별도 effect(user.uid 기준)로 옮김 (#246)
 
         // 3. Connection Test
         getDocFromServer(doc(db, 'test', 'connection')).catch(error => {
@@ -300,10 +289,10 @@ export default function App() {
       } else {
         setHistory([]);
         setIsHistoryLoading(false);
+        setHistoryError(null);
         setCurrentQuote(null);
         setSettings(prev => ({ ...prev, uid: '', email: '' }));
         if (unsubscribeSettings) unsubscribeSettings();
-        if (unsubscribeHistory) unsubscribeHistory();
       }
       setLoading(false);
     });
@@ -312,9 +301,65 @@ export default function App() {
       isSubscribed = false;
       unsubscribeAuth();
       if (unsubscribeSettings) unsubscribeSettings();
-      if (unsubscribeHistory) unsubscribeHistory();
     };
   }, []);
+
+  // History Listener. onSnapshot 은 에러가 나면 그 구독을 끝내므로, 일시적 오류(unavailable 등)는
+  // 지수 백오프로 최대 3회 재구독하고, 끝내 실패하면 기록 탭에 '다시 시도' 버튼과 함께 안내한다 (#246).
+  const userUid = user?.uid;
+  useEffect(() => {
+    if (!userUid) return;
+    const firebaseUser = user;
+    const MAX_RESUBSCRIBE = 3;
+    let attempt = 0;
+    let unsubscribeHistory: (() => void) | null = null;
+    let retryTimer: ReturnType<typeof setTimeout> | null = null;
+    let disposed = false;
+
+    setIsHistoryLoading(true);
+    setHistoryError(null);
+
+    const subscribe = () => {
+      const historyRef = collection(db, 'users', userUid, 'history');
+      const q = query(historyRef, orderBy('createdAt', 'desc'), limit(20));
+      unsubscribeHistory = onSnapshot(q, (snapshot) => {
+        // 재구독마다 로컬 캐시 스냅샷이 먼저 올 수 있다. 그것을 복구로 보면 재시도 횟수가 계속 0으로
+        // 돌아가 3회 제한에 닿지 않고 무한 재구독하므로, 서버에서 온 스냅샷일 때만 횟수를 초기화한다.
+        if (!snapshot.metadata.fromCache) attempt = 0;
+        const quotes = snapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data()
+        })) as Quote[];
+        setHistory(quotes);
+        setIsHistoryLoading(false);
+        setHistoryError(null);
+        if (quotes.length > 0 && !currentQuote) {
+          setCurrentQuote(quotes[0]);
+        }
+      }, (err) => {
+        unsubscribeHistory = null;
+        if (disposed) return;
+        if (isRetryableError(err) && attempt < MAX_RESUBSCRIBE) {
+          attempt += 1;
+          retryTimer = setTimeout(subscribe, backoffDelay(attempt, 500, 4000));
+          return;
+        }
+        // 에러 시에도 스켈레톤이 영구히 멈추지 않도록 로딩 상태 해제 후 안내·기록
+        setIsHistoryLoading(false);
+        setHistoryError(errorMessageKey(err));
+        // 스냅샷 에러 콜백에서 throw 하면 unhandled rejection 이 되므로 로그만 남긴다
+        try { handleFirestoreError(err, OperationType.LIST, `users/${userUid}/history`, firebaseUser); } catch { /* logged */ }
+      });
+    };
+
+    subscribe();
+
+    return () => {
+      disposed = true;
+      if (retryTimer) clearTimeout(retryTimer);
+      if (unsubscribeHistory) unsubscribeHistory();
+    };
+  }, [userUid, historyRetryKey]);
 
   // Sync HTML lang attribute with i18n
   useEffect(() => {
@@ -666,7 +711,7 @@ export default function App() {
       };
 
       if (quote.imageUrl && navigator.canShare) {
-        const response = await fetch(quote.imageUrl);
+        const response = await fetchWithRetry(quote.imageUrl);
         const blob = await response.blob();
         const file = new File([blob], 'quote.jpg', { type: 'image/jpeg' });
         if (navigator.canShare({ files: [file] })) {
@@ -698,18 +743,17 @@ export default function App() {
 
       let base64Image = "";
       try {
-        const imgResponse = await fetch(`https://picsum.photos/seed/${seed}/1024/1024`);
-        if (imgResponse.ok) {
-          const blob = await imgResponse.blob();
-          base64Image = await new Promise<string>((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onloadend = () => resolve((reader.result as string).replace(/^data:[^;]+;base64,/, ''));
-            reader.onerror = reject;
-            reader.readAsDataURL(blob);
-          });
-        }
+        // 일시적 실패(오프라인·5xx)는 지수 백오프로 최대 3회 재시도, 끝내 실패하면 그라데이션 배경으로 대체
+        const imgResponse = await fetchWithRetry(`https://picsum.photos/seed/${seed}/1024/1024`);
+        const blob = await imgResponse.blob();
+        base64Image = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve((reader.result as string).replace(/^data:[^;]+;base64,/, ''));
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
       } catch (imgErr) {
-        console.warn('[Card] Picsum fetch failed, using gradient fallback');
+        console.warn('[Card] Picsum fetch failed, using gradient fallback', imgErr);
       }
 
       const canvas = document.createElement('canvas');
@@ -845,7 +889,7 @@ export default function App() {
       }
     } catch (err) {
       console.error('Error generating quote card:', err);
-      setError(t('common.error'));
+      setError(t(errorMessageKey(err)));
       setIsGeneratingCard(false);
     }
   };
@@ -1023,9 +1067,17 @@ export default function App() {
 
         <main className={`flex-1 p-6 ${useSidebar ? 'mr-20' : 'pb-24'}`}>
           <div className={`mx-auto ${useSidebar ? 'max-w-6xl' : 'max-w-md'}`}>
+            {/* 오프라인 안내 — 오늘의 명언은 앱 안 로컬 풀에서 오므로 계속 보이고, 기록 동기화·카드 이미지만 늦어진다 (#246) */}
+            {!isOnline && (
+              <div role="status" className="mb-4 bg-neutral-800 dark:bg-neutral-700 text-white text-sm px-4 py-3 rounded-2xl flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{t('common.offline_banner')}</span>
+              </div>
+            )}
             <AnimatePresence mode="wait">
               {activeTab === 'home' && (
                 <motion.div key="home" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className={`space-y-6 ${useSidebar ? 'grid grid-cols-1 md:grid-cols-2 gap-8' : ''}`}>
+                  <ErrorBoundary t={t} variant="section" name="home">
                   <QuoteCard
                     key={currentQuote?.id}
                     quote={currentQuote}
@@ -1054,15 +1106,34 @@ export default function App() {
                       </div>
                     )}
                   </div>
+                  </ErrorBoundary>
                 </motion.div>
               )}
 
               {activeTab === 'history' && (
                 <motion.div key="history" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="space-y-4">
+                  <ErrorBoundary t={t} variant="section" name="history">
                   <h2 className="text-2xl font-bold">{t('history.title')}</h2>
+                  {!isHistoryLoading && historyError && (
+                    <div role="alert" className="bg-white dark:bg-neutral-900 rounded-3xl border border-red-100 dark:border-red-900/40 p-6 text-center space-y-4">
+                      <div className="w-12 h-12 bg-red-50 dark:bg-red-900/20 rounded-2xl flex items-center justify-center mx-auto">
+                        <AlertCircle className="w-6 h-6 text-red-600 dark:text-red-400" />
+                      </div>
+                      <div className="space-y-1">
+                        <p className="font-semibold text-neutral-800 dark:text-neutral-200">{t('history.load_error_title')}</p>
+                        <p className="text-sm text-neutral-500 dark:text-neutral-400">{t(historyError)}</p>
+                      </div>
+                      <button
+                        onClick={() => { hapticLight(); setHistoryRetryKey(k => k + 1); }}
+                        className="w-full py-3 px-6 bg-indigo-600 text-white rounded-2xl font-semibold hover:bg-indigo-700 transition-colors"
+                      >
+                        {t('common.error_boundary_retry')}
+                      </button>
+                    </div>
+                  )}
                   {isHistoryLoading ? (
                     <HistorySkeleton />
-                  ) : history.length === 0 ? (
+                  ) : historyError && history.length === 0 ? null : history.length === 0 ? (
                     <div className="text-center py-16 space-y-6">
                       <motion.div
                         initial={{ scale: 0.8, opacity: 0 }}
@@ -1090,11 +1161,13 @@ export default function App() {
                       />
                     ))
                   )}
+                  </ErrorBoundary>
                 </motion.div>
               )}
 
               {activeTab === 'settings' && (
                 <motion.div key="settings" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="space-y-8">
+                  <ErrorBoundary t={t} variant="section" name="settings">
                   <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">{t('settings.title')}</h2>
 
                   {/* ─── 그룹 1: 알림 ─── */}
@@ -1412,6 +1485,7 @@ export default function App() {
                       {t('settings.buy_coffee')}
                     </button>
                   </section>
+                  </ErrorBoundary>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -1463,6 +1537,25 @@ export default function App() {
             );
           })}
         </nav>
+
+        {/* 오류 안내 토스트 — 446b9f3 컴포넌트 분리 때 렌더링이 빠져 setError 가 화면에 보이지 않던 것을 되살림 (#246) */}
+        <AnimatePresence>
+          {error && (
+            <motion.div
+              role="alert"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 50 }}
+              className={`fixed ${useSidebar ? 'bottom-6 left-6 right-26' : 'bottom-24 left-6 right-6'} bg-red-600 text-white p-4 rounded-2xl shadow-xl flex items-center gap-3 z-[60]`}
+            >
+              <AlertCircle className="w-5 h-5 shrink-0" />
+              <p className="text-sm font-medium">{error}</p>
+              <button onClick={() => setError(null)} aria-label={t('common.close')} className="ml-auto w-7 h-7 flex items-center justify-center text-white/70 hover:text-white shrink-0">
+                <X className="w-5 h-5" />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Native-Style In-App Notification */}
         <AnimatePresence>

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { QuoteCard } from './QuoteCard';
 import { ErrorBoundary } from './ErrorBoundary';
 import { Header } from './Header';
@@ -116,5 +116,48 @@ describe('ErrorBoundary', () => {
     
     // Error boundary should show error message (title contains error)
     expect(screen.getByText(/common.error_boundary_title/)).toBeDefined();
+  });
+
+  it('section 변형은 그 영역만 안내로 바꾸고 형제 영역은 그대로 둔다', () => {
+    const mockT = (key: string) => key;
+    const BuggyComponent = () => {
+      throw new Error('Test error');
+    };
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    render(
+      <div>
+        <div>Tab Bar</div>
+        <ErrorBoundary t={mockT} variant="section" name="history">
+          <BuggyComponent />
+        </ErrorBoundary>
+      </div>
+    );
+
+    expect(screen.getByText('Tab Bar')).toBeDefined();
+    expect(screen.getByText('common.error_section_desc')).toBeDefined();
+    spy.mockRestore();
+  });
+
+  it('section 변형의 다시 시도는 새로고침 없이 자식을 다시 그린다', () => {
+    const mockT = (key: string) => key;
+    let shouldThrow = true;
+    const Flaky = () => {
+      if (shouldThrow) throw new Error('transient');
+      return <div>Recovered</div>;
+    };
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    render(
+      <ErrorBoundary t={mockT} variant="section">
+        <Flaky />
+      </ErrorBoundary>
+    );
+
+    expect(screen.queryByText('Recovered')).toBeNull();
+    shouldThrow = false;
+    fireEvent.click(screen.getByText('common.error_boundary_retry'));
+    expect(screen.getByText('Recovered')).toBeDefined();
+    spy.mockRestore();
   });
 });
