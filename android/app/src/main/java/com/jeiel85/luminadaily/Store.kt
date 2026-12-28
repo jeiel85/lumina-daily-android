@@ -19,10 +19,23 @@ class Store(context: Context) {
         page
     }
 
-    fun addSeen(day: Long, id: String) { if (!p.contains("d:$day")) p.edit { putString("d:$day", id) } }
+    /** 다른 기기에서 먼저 펼친 장이 있으면 그날의 장을 그것으로 맞춘다. */
+    fun putSeen(day: Long, id: String) = p.edit { putString("d:$day", id) }
 
-    val kept: Set<String> get() = p.getStringSet("kept", emptySet())!!.toSet()
-    fun keep(id: String, on: Boolean) = p.edit { putStringSet("kept", if (on) kept + id else kept - id) }
+    /** 장마다 간직했는지와 마지막으로 바꾼 때. 기기끼리는 나중에 바꾼 쪽을 따른다. */
+    class Mark(val on: Boolean, val at: Long)
+
+    val marks: Map<String, Mark>
+        get() = p.all.entries.mapNotNull { (k, v) -> if (k.startsWith("k:") && v is Long && v != 0L) k.drop(2) to Mark(v > 0, kotlin.math.abs(v)) else null }.toMap()
+    val kept: Set<String> get() = marks.filterValues { it.on }.keys
+    fun keep(id: String, on: Boolean, at: Long = System.currentTimeMillis()) = p.edit { putLong("k:$id", if (on) at else -at) }
+
+    /** 서버의 표시를 받아들이고, 서버에 올려야 할 것(이쪽이 더 새것)을 돌려준다. */
+    fun merge(there: Map<String, Mark>): Map<String, Mark> {
+        val here = marks
+        for ((id, m) in there) if (m.at > (here[id]?.at ?: 0)) keep(id, m.on, m.at)
+        return here.filter { (id, m) -> m.at > (there[id]?.at ?: 0) }
+    }
 
     var chosenLang: String?
         get() = p.getString("lang", null)

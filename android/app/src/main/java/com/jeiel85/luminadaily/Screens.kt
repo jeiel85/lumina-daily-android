@@ -74,9 +74,10 @@ fun App(store: Store) {
     var large by remember { mutableStateOf(store.large) }
     val w = WORDS.getValue(lang)
     val scope = rememberCoroutineScope()
+    var synced by remember { mutableIntStateOf(0) }     // 맞춘 뒤 그날의 장이 바뀌었을 수 있어 다시 읽는다
 
     suspend fun sync() {
-        try { if (withContext(Dispatchers.IO) { Cloud.sync(store) }) Reminder.set(c); lang = store.lang }
+        try { if (withContext(Dispatchers.IO) { Cloud.sync(store) }) Reminder.set(c); lang = store.lang; synced++; TodayWidget.refresh(c) }
         catch (e: CancellationException) { throw e }
         catch (e: Exception) { Log.w("Lumina", "동기화하지 못했다. 다음에 켤 때 다시 한다", e) }
     }
@@ -89,7 +90,7 @@ fun App(store: Store) {
             when (place) {
                 "page" -> {
                     BackHandler(day != LocalDate.now().toEpochDay()) { place = "shelf" }
-                    PageScreen(store, w, lang, day, large, { place = "shelf" }, { scope.launch { if (Cloud.signedIn) sync() } })
+                    PageScreen(store, w, lang, day, synced, large, { place = "shelf" }, { scope.launch { if (Cloud.signedIn) sync() } })
                 }
                 "shelf" -> { BackHandler { day = LocalDate.now().toEpochDay(); place = "page" }; Shelf(store, w, lang, { place = "settings" }, { day = LocalDate.now().toEpochDay(); place = "page" }) { day = it; place = "page" } }
                 else -> { BackHandler { place = "shelf" }; Settings(store, w, { place = "shelf" }, { store.chosenLang = it; lang = store.lang; TodayWidget.refresh(c) }, large, { store.large = it; large = it }, ::sync) }
@@ -112,9 +113,9 @@ internal val LocalBold = staticCompositionLocalOf<FontFamily> { FontFamily.Serif
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PageScreen(store: Store, w: Words, lang: String, day: Long, large: Boolean, onShelf: () -> Unit, onKeep: () -> Unit) {
+private fun PageScreen(store: Store, w: Words, lang: String, day: Long, synced: Int, large: Boolean, onShelf: () -> Unit, onKeep: () -> Unit) {
     val c = LocalContext.current; val density = LocalDensity.current; val haptic = LocalHapticFeedback.current; val scope = rememberCoroutineScope()
-    val page = remember(day) { store.today(day) }
+    val page = remember(day, synced) { store.today(day) }
     val date = LocalDate.ofEpochDay(day)
     var size by remember { mutableStateOf(IntSize.Zero) }
     val open = remember(day) { Animatable(0f) }

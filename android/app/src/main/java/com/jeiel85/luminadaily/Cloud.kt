@@ -51,15 +51,18 @@ object Cloud {
             if (s.remindAt < 0 && doc.getBoolean("isSubscribed") == true) minutes(doc.getString("notificationTime"))?.let { s.remindAt = it; s.askedReminder = true; reminded = true }
         }
         val there = me().collection("pages").get().await().documents.mapNotNull { d -> d.getString("page")?.let { p -> d.id.toLongOrNull()?.let { it to p } } }.toMap()
-        there.forEach { (d, p) -> s.addSeen(d, p) }
-        if (s.movedFrom != uid) (doc.get("keptPages") as? List<*>)?.filterIsInstance<String>()?.forEach { s.keep(it, true) }
+        there.forEach { (d, p) -> s.putSeen(d, p) }
+        val marks = (doc.get("keeps") as? Map<*, *>).orEmpty().entries.mapNotNull { (id, v) ->
+            if (id is String && v is Number && v.toLong() != 0L) id to Store.Mark(v.toLong() > 0, kotlin.math.abs(v.toLong())) else null
+        }.toMap()
+        val newer = s.merge(marks).mapValues { (_, m) -> if (m.on) m.at else -m.at }
         val missing = s.seen - there.keys
         for (part in missing.entries.chunked(400)) {
             val b = db.batch()
             for ((d, p) in part) b.set(me().collection("pages").document(d.toString()), mapOf("page" to p))
             b.commit().await()
         }
-        me().set(mapOf("keptPages" to s.kept.toList(), "updatedAt" to FieldValue.serverTimestamp()), SetOptions.merge()).await()
+        me().set(mapOf("keeps" to newer, "updatedAt" to FieldValue.serverTimestamp()), SetOptions.merge()).await()
         s.movedFrom = uid
         return reminded
     }

@@ -37,6 +37,14 @@ class BookTest {
 
     @Test fun `없어진 장을 가리키는 기록에서도 고른다`() { assertNotNull(Almanac.pick(5, mapOf(5L to "gone", 4L to "gone2"), book.pages)) }
 
+    @Test fun `간직한 표시는 나중에 바꾼 쪽을 따른다`() {
+        val s = Store(RuntimeEnvironment.getApplication())
+        s.keep("a", true, 10); s.keep("b", true, 10); s.keep("c", false, 30)
+        val up = s.merge(mapOf("b" to Store.Mark(false, 20), "c" to Store.Mark(true, 5), "d" to Store.Mark(true, 7)))
+        assertEquals(setOf("a", "d"), s.kept)
+        assertEquals(setOf("a", "c"), up.keys)
+    }
+
     @Test fun `알림은 늘 앞날의 그 시각`() {
         val now = LocalDateTime.of(2026, 12, 31, 8, 0)
         assertEquals(LocalDateTime.of(2027, 1, 1, 8, 0), Reminder.next(now, 480))
