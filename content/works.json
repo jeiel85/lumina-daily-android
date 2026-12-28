@@ -1,0 +1,434 @@
+{
+ "analects": {
+  "ko": "논어",
+  "en": "The Analects",
+  "ja": "論語",
+  "zh": "论语",
+  "who": {
+   "ko": "공자와 제자들",
+   "en": "Confucius and his students",
+   "ja": "孔子と弟子たち",
+   "zh": "孔子及其弟子"
+  },
+  "when": {
+   "ko": "기원전 5세기 무렵",
+   "en": "c. 5th century BC",
+   "ja": "紀元前5世紀ごろ",
+   "zh": "约公元前5世纪"
+  },
+  "about": {
+   "ko": "공자가 제자들과 나눈 말을 제자와 그 뒤의 제자들이 모아 엮은 책이다. 대부분의 장이 두세 줄이다.",
+   "en": "Conversations of Confucius, gathered by his students and their students. Most chapters are two or three lines long.",
+   "ja": "孔子と弟子たちの言葉を、弟子やその門人が集めた書。多くの章は二、三行しかない。",
+   "zh": "由孔子弟子及再传弟子编集的言行录，多数篇章只有两三行。"
+  }
+ },
+ "laozi": {
+  "ko": "도덕경",
+  "en": "Tao Te Ching",
+  "ja": "老子道徳経",
+  "zh": "道德经",
+  "who": {
+   "ko": "노자",
+   "en": "Laozi",
+   "ja": "老子",
+   "zh": "老子"
+  },
+  "when": {
+   "ko": "기원전 4세기 무렵",
+   "en": "c. 4th century BC",
+   "ja": "紀元前4世紀ごろ",
+   "zh": "约公元前4世纪"
+  },
+  "about": {
+   "ko": "오천 자 남짓한 여든한 장의 글이다. 노자가 실제로 한 사람이었는지는 알 수 없다.",
+   "en": "Eighty-one short chapters, about five thousand characters in all. Whether Laozi was one real person is not known.",
+   "ja": "八十一章、五千字あまりの書。老子が実在した一人の人物かどうかは分かっていない。",
+   "zh": "全书八十一章，约五千字。老子是否确为一位历史人物，至今没有定论。"
+  }
+ },
+ "mencius": {
+  "ko": "맹자",
+  "en": "Mencius",
+  "ja": "孟子",
+  "zh": "孟子",
+  "who": {
+   "ko": "맹자",
+   "en": "Mencius",
+   "ja": "孟子",
+   "zh": "孟子"
+  },
+  "when": {
+   "ko": "기원전 4세기",
+   "en": "4th century BC",
+   "ja": "紀元前4世紀",
+   "zh": "公元前4世纪"
+  },
+  "about": {
+   "ko": "맹자가 여러 나라의 왕과 제자, 논쟁 상대와 나눈 말을 엮은 책이다.",
+   "en": "The conversations of Mencius with kings, students and opponents.",
+   "ja": "孟子が諸国の王や弟子、論敵と交わした言葉をまとめた書。",
+   "zh": "记录孟子与诸侯、弟子及论敌对话的书。"
+  }
+ },
+ "zhuangzi": {
+  "ko": "장자",
+  "en": "Zhuangzi",
+  "ja": "荘子",
+  "zh": "庄子",
+  "who": {
+   "ko": "장주",
+   "en": "Zhuang Zhou",
+   "ja": "荘周",
+   "zh": "庄周"
+  },
+  "when": {
+   "ko": "기원전 4세기 무렵",
+   "en": "c. 4th century BC",
+   "ja": "紀元前4世紀ごろ",
+   "zh": "约公元前4世纪"
+  },
+  "about": {
+   "ko": "우화와 꾸며 낸 대화로 이루어진 책이다. 앞의 일곱 편을 장주가 직접 쓴 것으로 본다.",
+   "en": "A book of fables and invented conversations. The first seven chapters are usually thought to be by Zhuang Zhou himself.",
+   "ja": "寓話と架空の対話からなる書。初めの七篇が荘周自身の作と考えられている。",
+   "zh": "由寓言和虚构对话组成的书。一般认为前七篇为庄周本人所作。"
+  }
+ },
+ "yun": {
+  "ko": "하늘과 바람과 별과 시",
+  "en": "Sky, Wind, Star and Poem",
+  "ja": "空と風と星と詩",
+  "zh": "天、风、星与诗",
+  "who": {
+   "ko": "윤동주",
+   "en": "Yun Dong-ju",
+   "ja": "尹東柱",
+   "zh": "尹东柱"
+  },
+  "when": {
+   "ko": "1948년 출간",
+   "en": "published 1948",
+   "ja": "1948年刊",
+   "zh": "1948年出版"
+  },
+  "about": {
+   "ko": "윤동주가 스스로 묶었으나 생전에 내지 못한 시집이다. 벗 정병욱이 원고를 숨겨 지켰다.",
+   "en": "Yun bound these poems by hand but could not publish them in his lifetime. A friend, Jeong Byeong-uk, kept the manuscript hidden.",
+   "ja": "尹東柱が自ら綴じながら生前に出せなかった詩集。友人の鄭炳昱が原稿を隠して守った。",
+   "zh": "尹东柱亲手编成却未能在生前出版的诗集，友人郑炳昱藏匿并保存了手稿。"
+  }
+ },
+ "sowol": {
+  "ko": "진달래꽃",
+  "en": "Azaleas",
+  "ja": "つつじの花",
+  "zh": "金达莱花",
+  "who": {
+   "ko": "김소월",
+   "en": "Kim Sowol",
+   "ja": "金素月",
+   "zh": "金素月"
+  },
+  "when": {
+   "ko": "1925년",
+   "en": "1925",
+   "ja": "1925年",
+   "zh": "1925年"
+  },
+  "about": {
+   "ko": "김소월이 살아 있을 때 낸 하나뿐인 시집이다.",
+   "en": "The only book of poems Kim Sowol published in his lifetime.",
+   "ja": "金素月が生前に刊行した唯一の詩集。",
+   "zh": "金素月生前出版的唯一一部诗集。"
+  }
+ },
+ "walden": {
+  "ko": "월든",
+  "en": "Walden",
+  "ja": "ウォールデン",
+  "zh": "瓦尔登湖",
+  "who": {
+   "ko": "헨리 데이비드 소로",
+   "en": "Henry David Thoreau",
+   "ja": "ヘンリー・デイヴィッド・ソロー",
+   "zh": "亨利·戴维·梭罗"
+  },
+  "when": {
+   "ko": "1854년",
+   "en": "1854",
+   "ja": "1854年",
+   "zh": "1854年"
+  },
+  "about": {
+   "ko": "월든 호숫가 오두막에서 지낸 두 해 남짓을 한 해의 이야기로 줄여 쓴 책이다.",
+   "en": "Thoreau compressed a little over two years at Walden Pond into the story of a single year.",
+   "ja": "ウォールデン湖畔で過ごした二年あまりを、一年の物語に縮めて書いた本。",
+   "zh": "梭罗把在瓦尔登湖畔度过的两年多浓缩成一年的故事。"
+  }
+ },
+ "emerson": {
+  "ko": "에세이 제1집",
+  "en": "Essays: First Series",
+  "ja": "エッセイ第一集",
+  "zh": "随笔第一集",
+  "who": {
+   "ko": "랄프 왈도 에머슨",
+   "en": "Ralph Waldo Emerson",
+   "ja": "ラルフ・ワルド・エマーソン",
+   "zh": "拉尔夫·沃尔多·爱默生"
+  },
+  "when": {
+   "ko": "1841년",
+   "en": "1841",
+   "ja": "1841年",
+   "zh": "1841年"
+  },
+  "about": {
+   "ko": "강연과 일기에서 다듬어 낸 열두 편의 글이다.",
+   "en": "Twelve essays worked up from lectures and journals.",
+   "ja": "講演と日記から練り上げた十二篇の文章。",
+   "zh": "由演讲和日记提炼而成的十二篇文章。"
+  }
+ },
+ "meditations": {
+  "ko": "명상록",
+  "en": "Meditations",
+  "ja": "自省録",
+  "zh": "沉思录",
+  "who": {
+   "ko": "마르쿠스 아우렐리우스",
+   "en": "Marcus Aurelius",
+   "ja": "マルクス・アウレリウス",
+   "zh": "马可·奥勒留"
+  },
+  "when": {
+   "ko": "2세기",
+   "en": "2nd century",
+   "ja": "2世紀",
+   "zh": "2世纪"
+  },
+  "about": {
+   "ko": "로마 황제가 진중에서, 그리스어로, 자신에게 적은 글이다. 함께 싣는 영어 문장은 조지 롱의 번역이다.",
+   "en": "Notes a Roman emperor wrote to himself, in Greek, partly while on campaign. English translation by George Long.",
+   "ja": "ローマ皇帝が陣中などで、ギリシア語で自分に宛てて書いた覚え書き。併記の英文はジョージ・ロングの訳による。",
+   "zh": "罗马皇帝用希腊文写给自己的笔记，部分写于军旅之中。所附英文为乔治·朗的译本。"
+  }
+ },
+ "dickinson": {
+  "ko": "시집",
+  "en": "Poems",
+  "ja": "詩集",
+  "zh": "诗集",
+  "who": {
+   "ko": "에밀리 디킨슨",
+   "en": "Emily Dickinson",
+   "ja": "エミリー・ディキンソン",
+   "zh": "艾米莉·狄金森"
+  },
+  "when": {
+   "ko": "1890년 출간",
+   "en": "published 1890",
+   "ja": "1890年刊",
+   "zh": "1890年出版"
+  },
+  "about": {
+   "ko": "디킨슨은 천팔백 편 가까운 시를 썼고 살아서 발표한 것은 몇 편뿐이다. 이 시집은 죽은 뒤 편집자들이 손보아 냈다.",
+   "en": "Dickinson wrote nearly 1,800 poems and saw only a few in print. Editors altered these before publishing them after her death.",
+   "ja": "約千八百篇を書き、生前に発表されたのは数篇のみ。この詩集は死後、編者が手を加えて刊行した。",
+   "zh": "狄金森写了近一千八百首诗，生前仅发表数首。这部诗集在她死后由编者修改出版。"
+  }
+ },
+ "stray": {
+  "ko": "길 잃은 새들",
+  "en": "Stray Birds",
+  "ja": "迷い鳥",
+  "zh": "飞鸟集",
+  "who": {
+   "ko": "라빈드라나트 타고르",
+   "en": "Rabindranath Tagore",
+   "ja": "ラビンドラナート・タゴール",
+   "zh": "拉宾德拉纳特·泰戈尔"
+  },
+  "when": {
+   "ko": "1916년",
+   "en": "1916",
+   "ja": "1916年",
+   "zh": "1916年"
+  },
+  "about": {
+   "ko": "326편의 짧은 글을 묶은 시집이다. 타고르가 벵골어로 쓴 것을 스스로 영어로 옮기거나 영어로 바로 썼다.",
+   "en": "A book of 326 very short poems. Tagore translated some from his own Bengali and wrote others directly in English.",
+   "ja": "三二六の短詩を収めた詩集。タゴールがベンガル語から自ら英訳したものと、英語で直接書いたものがある。",
+   "zh": "收录326首短诗。部分由泰戈尔自孟加拉语亲自译成英语，部分直接以英语写成。"
+  }
+ },
+ "prophet": {
+  "ko": "예언자",
+  "en": "The Prophet",
+  "ja": "預言者",
+  "zh": "先知",
+  "who": {
+   "ko": "칼릴 지브란",
+   "en": "Kahlil Gibran",
+   "ja": "カリール・ジブラン",
+   "zh": "卡里·纪伯伦"
+  },
+  "when": {
+   "ko": "1923년",
+   "en": "1923",
+   "ja": "1923年",
+   "zh": "1923年"
+  },
+  "about": {
+   "ko": "떠나는 배를 기다리는 예언자에게 사람들이 삶의 여러 일을 묻고 답을 듣는 산문시다.",
+   "en": "A prose poem. As a prophet waits for the ship that will take him home, the townspeople ask him about love, work, children and the rest.",
+   "ja": "故郷へ帰る船を待つ預言者に、町の人々が愛や仕事や子どもについて問い、答えを聞く散文詩。",
+   "zh": "散文诗。先知等候归乡的船，城中的人向他询问爱、工作、孩子等人生诸事。"
+  }
+ },
+ "caigen": {
+  "ko": "채근담",
+  "en": "Caigentan",
+  "ja": "菜根譚",
+  "zh": "菜根谭",
+  "who": {
+   "ko": "홍자성",
+   "en": "Hong Zicheng",
+   "ja": "洪自誠",
+   "zh": "洪应明"
+  },
+  "when": {
+   "ko": "16세기 말 무렵",
+   "en": "c. late 16th century",
+   "ja": "16世紀末ごろ",
+   "zh": "约16世纪末"
+  },
+  "about": {
+   "ko": "명나라 말의 홍자성이 유교·도교·불교를 넘나들며 적은 짧은 글 모음이다. 제목은 나무뿌리도 달게 씹는다는 옛말에서 왔다.",
+   "en": "Short reflections from late Ming China, drawing on Confucian, Daoist and Buddhist thought. The title means \"talk of vegetable roots\": plain food, well chewed.",
+   "ja": "明末の洪自誠が儒・道・仏にまたがって記した短文集。題は、菜根をよく咬むという古い言葉による。",
+   "zh": "明末洪应明所作的语录体短文集，融会儒释道三家。书名取自“咬得菜根”的古语。"
+  }
+ },
+ "epictetus": {
+  "ko": "엥케이리디온",
+  "en": "The Enchiridion",
+  "ja": "要録",
+  "zh": "手册",
+  "who": {
+   "ko": "에픽테토스",
+   "en": "Epictetus",
+   "ja": "エピクテトス",
+   "zh": "爱比克泰德"
+  },
+  "when": {
+   "ko": "2세기",
+   "en": "2nd century",
+   "ja": "2世紀",
+   "zh": "2世纪"
+  },
+  "about": {
+   "ko": "노예였던 철학자 에픽테토스의 가르침을 제자 아리아노스가 간추린 작은 책이다. 제목은 손에 쥐는 책이라는 뜻이다. 함께 싣는 영어 문장은 T. W. 히긴슨의 번역이다.",
+   "en": "A handbook of the teaching of Epictetus, once a slave, condensed by his student Arrian. The title means something held in the hand. English translation by T. W. Higginson.",
+   "ja": "奴隷だった哲学者エピクテトスの教えを、弟子アリアノスが抜き出した小冊子。題は「手に持つもの」の意。併記の英文はT・W・ヒギンソンの訳による。",
+   "zh": "弟子阿里安摘录爱比克泰德学说而成的小书。爱比克泰德曾是奴隶。书名意为“握在手中之物”。所附英文为T. W. 希金森的译本。"
+  }
+ },
+ "blake": {
+  "ko": "순수와 경험의 노래",
+  "en": "Songs of Innocence and of Experience",
+  "ja": "無垢と経験の歌",
+  "zh": "天真与经验之歌",
+  "who": {
+   "ko": "윌리엄 블레이크",
+   "en": "William Blake",
+   "ja": "ウィリアム・ブレイク",
+   "zh": "威廉·布莱克"
+  },
+  "when": {
+   "ko": "1794년",
+   "en": "1794",
+   "ja": "1794年",
+   "zh": "1794年"
+  },
+  "about": {
+   "ko": "블레이크가 글과 그림을 동판에 함께 새겨 찍고 손으로 색을 입힌 시집이다.",
+   "en": "Blake etched the words and pictures together on copper plates, printed them himself, and coloured them by hand.",
+   "ja": "ブレイクが詩と絵を一枚の銅板に刻んで刷り、手で彩色した詩集。",
+   "zh": "布莱克把诗与画一同蚀刻在铜版上，亲自印刷并手工上色的诗集。"
+  }
+ },
+ "whitman": {
+  "ko": "풀잎",
+  "en": "Leaves of Grass",
+  "ja": "草の葉",
+  "zh": "草叶集",
+  "who": {
+   "ko": "월트 휘트먼",
+   "en": "Walt Whitman",
+   "ja": "ウォルト・ホイットマン",
+   "zh": "沃尔特·惠特曼"
+  },
+  "when": {
+   "ko": "1855년 초판",
+   "en": "first published 1855",
+   "ja": "1855年初版",
+   "zh": "1855年初版"
+  },
+  "about": {
+   "ko": "휘트먼은 1855년에 열두 편으로 낸 이 책을 죽을 때까지 고치고 늘렸다.",
+   "en": "Whitman published it in 1855 with twelve poems, and went on revising and enlarging it until he died.",
+   "ja": "一八五五年に十二篇で出版され、ホイットマンは死ぬまで改訂と増補を続けた。",
+   "zh": "1855年初版仅收十二首诗，惠特曼直到去世都在修订和扩充此书。"
+  }
+ },
+ "pascal": {
+  "ko": "팡세",
+  "en": "Pensées",
+  "ja": "パンセ",
+  "zh": "思想录",
+  "who": {
+   "ko": "블레즈 파스칼",
+   "en": "Blaise Pascal",
+   "ja": "ブレーズ・パスカル",
+   "zh": "布莱兹·帕斯卡尔"
+  },
+  "when": {
+   "ko": "1670년 출간",
+   "en": "published 1670",
+   "ja": "1670年刊",
+   "zh": "1670年出版"
+  },
+  "about": {
+   "ko": "파스칼이 책을 쓰려고 모아 둔 쪽지들을 죽은 뒤에 엮은 것이다. 순서와 번호는 판본마다 다르다. 함께 싣는 영어 문장은 W. F. 트로터의 번역이다.",
+   "en": "Notes Pascal left for a book he did not live to write, assembled after his death. Order and numbering differ between editions. English translation by W. F. Trotter.",
+   "ja": "書かれずに終わった本のための断章を、死後にまとめたもの。順序と番号は版によって異なる。併記の英文はW・F・トロッターの訳による。",
+   "zh": "帕斯卡尔为一部未完成的书留下的笔记，在他死后编成。次序与编号因版本而异。所附英文为W. F. 特罗特的译本。"
+  }
+ },
+ "seneca": {
+  "ko": "인생의 짧음에 대하여",
+  "en": "On the Shortness of Life",
+  "ja": "人生の短さについて",
+  "zh": "论生命之短暂",
+  "who": {
+   "ko": "세네카",
+   "en": "Seneca",
+   "ja": "セネカ",
+   "zh": "塞涅卡"
+  },
+  "when": {
+   "ko": "1세기",
+   "en": "1st century",
+   "ja": "1世紀",
+   "zh": "1世纪"
+  },
+  "about": {
+   "ko": "로마의 곡물 공급을 맡은 관리 파울리누스에게 보낸 글이다. 함께 싣는 영어 문장은 오브리 스튜어트의 번역이다.",
+   "en": "Addressed to Paulinus, the official in charge of the grain supply of Rome. English translation by Aubrey Stewart.",
+   "ja": "ローマの穀物供給を司る官吏パウリヌスに宛てた文章。併記の英文はオーブリー・スチュワートの訳による。",
+   "zh": "写给掌管罗马粮食供应的官员保利努斯的文章。所附英文为奥布里·斯图尔特的译本。"
+  }
+ }
+}

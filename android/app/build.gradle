@@ -1,20 +1,19 @@
-apply plugin: 'com.android.application'
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'com.google.gms.google-services'
+}
 
 android {
     namespace = "com.jeiel85.luminadaily"
-    compileSdk = rootProject.ext.compileSdkVersion
+    compileSdk = 36
     defaultConfig {
         applicationId "com.jeiel85.luminadaily"
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 35
-        versionName "1.4.4"
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        aaptOptions {
-             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
-             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
-            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
-        }
+        minSdk 24
+        targetSdk 36
+        versionCode 36
+        versionName "2.0.0"
     }
     signingConfigs {
         debug {
@@ -26,52 +25,45 @@ android {
         release {
             def props = new Properties()
             def propsFile = rootProject.file('local.properties')
-            if (propsFile.exists()) props.load(propsFile.newDataInputStream())
-            def storeFilePath = System.getenv('RELEASE_STORE_FILE') ?: props['RELEASE_STORE_FILE']
-            storeFile storeFilePath ? file(storeFilePath) : file('debug.keystore')
-            storePassword System.getenv('RELEASE_STORE_PASSWORD') ?: props['RELEASE_STORE_PASSWORD'] ?: 'android'
-            keyAlias System.getenv('RELEASE_KEY_ALIAS') ?: props['RELEASE_KEY_ALIAS'] ?: 'androiddebugkey'
-            keyPassword System.getenv('RELEASE_KEY_PASSWORD') ?: props['RELEASE_KEY_PASSWORD'] ?: 'android'
+            if (propsFile.exists()) propsFile.withInputStream { props.load(it) }
+            def path = System.getenv('RELEASE_STORE_FILE') ?: props['RELEASE_STORE_FILE']
+            if (path) {
+                storeFile file(path)
+                storePassword System.getenv('RELEASE_STORE_PASSWORD') ?: props['RELEASE_STORE_PASSWORD']
+                keyAlias System.getenv('RELEASE_KEY_ALIAS') ?: props['RELEASE_KEY_ALIAS']
+                keyPassword System.getenv('RELEASE_KEY_PASSWORD') ?: props['RELEASE_KEY_PASSWORD']
+            }
         }
     }
     buildTypes {
-        debug {
-            signingConfig signingConfigs.debug
-        }
+        debug { signingConfig signingConfigs.debug }
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // 키가 없으면 서명하지 않는다. 디버그 키로 서명된 릴리스가 새 나가지 않게.
+            signingConfig signingConfigs.release.storeFile ? signingConfigs.release : null
         }
     }
+    buildFeatures { compose = true; buildConfig = true }
+    compileOptions { coreLibraryDesugaringEnabled true; sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    testOptions { unitTests { includeAndroidResources = true } }
 }
-
-repositories {
-    flatDir{
-        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
-    }
-}
+kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
 
 dependencies {
-    implementation fileTree(include: ['*.jar'], dir: 'libs')
-    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
-    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
-    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
-    implementation project(':capacitor-android')
-    testImplementation "junit:junit:$junitVersion"
-    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
-    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
-    implementation project(':capacitor-cordova-android-plugins')
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'   // java.time 을 API 24·25 에서도
+    implementation platform('androidx.compose:compose-bom:2025.10.01')
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation 'androidx.core:core-ktx:1.17.0'
+    implementation 'androidx.credentials:credentials:1.5.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+    implementation platform('com.google.firebase:firebase-bom:34.12.0')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16.1'
 }
-
-apply from: 'capacitor.build.gradle'
-
-try {
-    def servicesJSON = file('google-services.json')
-    if (servicesJSON.text) {
-        apply plugin: 'com.google.gms.google-services'
-    }
-} catch(Exception e) {
-    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
-}
-
