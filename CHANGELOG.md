@@ -9,7 +9,7 @@
 - 앱 안에서 계정과 기록을 지울 수 있습니다.
 
 ### 설정
-- React·Capacitor를 걷어내고 Kotlin·Compose·OpenGL ES 3로 옮김, versionCode 36
+- React·Capacitor를 걷어내고 Kotlin·Compose·OpenGL ES 3로 옮김, versionCode 37
 - 종이결을 한 번만 구워 두고 써서 큰 화면에서 빛을 끌 때 덜 끊기게 함
 
 ## v1.4.4 - 2026-06-15
