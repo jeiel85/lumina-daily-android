@@ -2,6 +2,7 @@
 precision highp float;
 // 활판으로 누른 종이 한 장. uPress: R=잉크 자국(또렷함) G=눌린 깊이(부드러움) B=맨 누름(잉크 없음)
 uniform sampler2D uPress;
+uniform sampler2D uGrain;  // grain.frag 가 구워 둔 종이결
 uniform vec2 uSize;      // 화면 픽셀
 uniform vec2 uLight;     // 빛의 자리, 0..1 (왼쪽 위가 0,0)
 uniform float uHeight;   // 빛의 높이. 낮을수록 요철이 길게 드러난다
@@ -16,23 +17,10 @@ in vec2 vUv;
 out vec4 outColor;
 
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
-float noise(vec2 p){
-  vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
-  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
-}
-// 솜 섞인 종이: 굵은 구름 + 여러 방향으로 누운 섬유
-float fibre(vec2 p){
-  float h=noise(p*0.16)*0.9+noise(p*0.55)*0.55+noise(p*1.5)*0.3;
-  for(int i=0;i<3;i++){
-    float a=float(i)*1.07+0.4; mat2 r=mat2(cos(a),-sin(a),sin(a),cos(a));
-    vec2 q=r*p; h+=(1.0-abs(noise(vec2(q.x*0.11,q.y*0.9)+float(i)*17.0)*2.0-1.0))*0.22;
-  }
-  return h;
-}
 float relief(vec2 px){
-  vec4 t=texture(uPress,px/uSize);
+  vec2 uv=px/uSize; vec4 t=texture(uPress,uv);
   float deep=max(t.g,t.b);
-  return fibre(px/uDpi)*0.13*(1.0-deep*0.75)-deep*3.0;
+  return texture(uGrain,uv).r*2.41*0.13*(1.0-deep*0.75)-deep*3.0;
 }
 // 십자 창살이 드리운 그림자
 float window(vec2 p){
@@ -59,18 +47,17 @@ void main(){
   vec2 dir=normalize(l-p+1e-4); float sh=0.0;
   for(int i=1;i<=4;i++){ float k=float(i)*uDpi*0.55; float r=relief(px+dir*k); sh=max(sh,(r-h)/3.0-float(i)*0.14*uHeight*2.0); }
   sh=clamp(sh,0.0,1.0);
-  vec4 t=texture(uPress,vUv);
+  vec4 t=texture(uPress,vUv), grain=texture(uGrain,vUv);
   float pool=exp(-d*d*mix(0.55,1.25,uLamp));
   float win=mix(window(p),1.0,uLamp);
   float lit=mix(0.30+0.70*win,0.20+0.95*pool,uLamp)*mix(1.0,0.72+0.36*pool,1.0-uLamp);
   // 처음 열 때 빛이 한쪽에서 번져 든다
   float front=smoothstep(uOpen*2.9-0.75,uOpen*2.9-1.45+0.0001,d);
   lit*=mix(front,1.0,smoothstep(0.85,1.0,uOpen));
-  vec3 paper=uPaper*(0.975+0.05*fibre(px/uDpi*0.7)/2.0);
-  float speck=smoothstep(0.982,1.0,noise(px/uDpi*0.9+31.0)); paper*=1.0-speck*0.16;
+  vec3 paper=uPaper*(0.975+0.05*grain.g*2.41/2.0);
+  paper*=1.0-grain.b*0.16;
   // 잉크는 종이결 때문에 고르게 앉지 않는다
-  float salt=smoothstep(0.62,0.98,noise(px/uDpi*2.3))*0.20;
-  float ink=t.r*(0.95-salt);
+  float ink=t.r*(0.95-grain.a*0.20);
   vec3 base=mix(paper,uInk,ink);
   vec3 light=mix(uShade,uSun,clamp(lit,0.0,1.1));
   vec3 c=base*light*mix(1.0,edge,0.30+0.65*clamp(lit,0.0,1.0))*(1.0-sh*0.34);

@@ -10,37 +10,69 @@ import android.opengl.GLUtils
 import java.nio.ByteBuffer
 import javax.microedition.khronos.opengles.GL10
 
-/** paper.frag 를 돌리는 쪽. GL 스레드에서만 부른다. */
-private class Plate(c: Context) {
-    private val prog: Int
-    private val tex = IntArray(1)
+private class Program(c: Context, raw: Int) {
+    private val id = glCreateProgram()
     private val slots = HashMap<String, Int>()
 
     init {
+        val name = c.resources.getResourceEntryName(raw)
         val vert = """#version 300 es
             out vec2 vUv;
             void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); vUv=vec2(p.x,1.0-p.y); gl_Position=vec4(p*2.0-1.0,0.0,1.0); }"""
-        val frag = c.resources.openRawResource(R.raw.paper).bufferedReader().use { it.readText() }
-        prog = glCreateProgram()
+        val frag = c.resources.openRawResource(raw).bufferedReader().use { it.readText() }
         for ((type, src) in listOf(GL_VERTEX_SHADER to vert, GL_FRAGMENT_SHADER to frag)) {
             val s = glCreateShader(type); glShaderSource(s, src); glCompileShader(s)
             val ok = IntArray(1); glGetShaderiv(s, GL_COMPILE_STATUS, ok, 0)
-            check(ok[0] != 0) { "paper shader: " + glGetShaderInfoLog(s) }
-            glAttachShader(prog, s)
+            check(ok[0] != 0) { "$name shader: " + glGetShaderInfoLog(s) }
+            glAttachShader(id, s)
         }
-        glLinkProgram(prog)
-        val ok = IntArray(1); glGetProgramiv(prog, GL_LINK_STATUS, ok, 0)
-        check(ok[0] != 0) { "paper program: " + glGetProgramInfoLog(prog) }
-        glGenTextures(1, tex, 0); glBindTexture(GL_TEXTURE_2D, tex[0])
-        for (q in intArrayOf(GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER)) glTexParameteri(GL_TEXTURE_2D, q, GL_LINEAR)
-        for (q in intArrayOf(GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T)) glTexParameteri(GL_TEXTURE_2D, q, GL_CLAMP_TO_EDGE)
+        glLinkProgram(id)
+        val ok = IntArray(1); glGetProgramiv(id, GL_LINK_STATUS, ok, 0)
+        check(ok[0] != 0) { "$name program: " + glGetProgramInfoLog(id) }
+    }
+
+    fun use() = glUseProgram(id)
+    fun slot(n: String) = slots.getOrPut(n) { glGetUniformLocation(id, n) }
+}
+
+/** paper.frag 를 돌리는 쪽. GL 스레드에서만 부른다. */
+private class Plate(c: Context) {
+    private val paper = Program(c, R.raw.paper)
+    private val grain = Program(c, R.raw.grain)
+    private val tex = IntArray(2) // 0 눌린 판, 1 종이결
+    private var baked = Triple(0, 0, 0f)
+
+    init {
+        glGenTextures(2, tex, 0)
+        for (t in tex) {
+            glBindTexture(GL_TEXTURE_2D, t)
+            for (q in intArrayOf(GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER)) glTexParameteri(GL_TEXTURE_2D, q, GL_LINEAR)
+            for (q in intArrayOf(GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T)) glTexParameteri(GL_TEXTURE_2D, q, GL_CLAMP_TO_EDGE)
+        }
     }
 
     fun load(form: Bitmap) { glBindTexture(GL_TEXTURE_2D, tex[0]); GLUtils.texImage2D(GL_TEXTURE_2D, 0, form, 0) }
 
+    /** 종이결은 크기가 바뀔 때만 다시 굽는다. 매 장면 계산하면 큰 화면에서 빛이 끊긴다. */
+    private fun bake(w: Int, h: Int, dp: Float) {
+        if (baked == Triple(w, h, dp)) return
+        glBindTexture(GL_TEXTURE_2D, tex[1])
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, null)
+        val fb = IntArray(1); glGenFramebuffers(1, fb, 0); glBindFramebuffer(GL_FRAMEBUFFER, fb[0])
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex[1], 0)
+        check(glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE) { "grain program: framebuffer" }
+        grain.use(); glUniform2f(grain.slot("uSize"), w.toFloat(), h.toFloat()); glUniform1f(grain.slot("uDpi"), dp)
+        glDrawArrays(GL_TRIANGLES, 0, 3)
+        glBindFramebuffer(GL_FRAMEBUFFER, 0); glDeleteFramebuffers(1, fb, 0)
+        baked = Triple(w, h, dp)
+    }
+
     fun draw(w: Int, h: Int, dp: Float, l: Light, open: Float) {
-        fun u(n: String) = slots.getOrPut(n) { glGetUniformLocation(prog, n) }
-        glViewport(0, 0, w, h); glUseProgram(prog); glBindTexture(GL_TEXTURE_2D, tex[0])
+        glViewport(0, 0, w, h); bake(w, h, dp)
+        val u = paper::slot
+        paper.use()
+        glActiveTexture(GL_TEXTURE1); glBindTexture(GL_TEXTURE_2D, tex[1]); glUniform1i(u("uGrain"), 1)
+        glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, tex[0]); glUniform1i(u("uPress"), 0)
         glUniform2f(u("uSize"), w.toFloat(), h.toFloat()); glUniform2f(u("uLight"), l.x, l.y)
         glUniform1f(u("uHeight"), l.height); glUniform1f(u("uOpen"), open); glUniform1f(u("uLamp"), l.lamp); glUniform1f(u("uDpi"), dp)
         glUniform3fv(u("uPaper"), 1, l.paper, 0); glUniform3fv(u("uSun"), 1, l.sun, 0); glUniform3fv(u("uShade"), 1, l.shade, 0)
