@@ -52,7 +52,10 @@ object Press {
         val widest = lines.maxOf { s -> quote.measureText(s) }
         if (widest > right - left) quote.textSize *= (right - left) / widest
         val rest = page.original(lang)
-        fun tall() = lines.size * quote.textSize * 1.5f + (if (rest != null) 74 else 34) * u + 74 * u
+        val han = rest != null && rest.none { it in 'a'..'z' || it in '가'..'힣' }
+        val op = paint((if (han) 16f else 14.5f) * u, false, if (han || rest?.any { it in '가'..'힣' } == true) "ko" else "en")
+        val source = rest?.let { wrap(it, op, right - left) }.orEmpty()
+        fun tall() = lines.size * quote.textSize * 1.5f + source.size * op.textSize * 1.55f + 108 * u
         val numeral = if (day != null) min(136 * u, room - tall() - 30 * u) else 0f
         if (day != null && numeral > 60 * u) {
             val n = paint(numeral * 1.1f, false)
@@ -64,11 +67,7 @@ object Press {
         y += quote.textSize * 1.2f + (slack * .30f).coerceIn(0f, 90 * u)
         for (line in lines) { slugs += Slug(line, left, y, quote, 255, false); y += quote.textSize * 1.5f }
         y += 4 * u
-        if (rest != null) {
-            val han = rest.none { it in 'a'..'z' || it in '가'..'힣' }
-            val op = paint((if (han) 16f else 14.5f) * u, false, if (han) "ko" else if (rest.any { it in '가'..'힣' }) "ko" else "en")
-            for (s in wrap(rest, op, right - left)) { slugs += Slug(s, left, y, op, 95, false); y += op.textSize * 1.55f }
-        }
+        for (s in source) { slugs += Slug(s, left, y, op, 95, false); y += op.textSize * 1.55f }
         y += 22 * u
         slugs += Slug(page.work.title[lang], left, y, paint(15 * u, true), 95, false)
         slugs += Slug(page.place[lang], left, y + 22 * u, paint(13 * u, false), 85, false)

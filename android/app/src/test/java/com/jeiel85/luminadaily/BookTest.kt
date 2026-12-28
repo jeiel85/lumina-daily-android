@@ -31,7 +31,7 @@ class BookTest {
 
     @Test fun `같은 책이 이틀 잇달아 나오지 않는다`() {
         val seen = HashMap<Long, String>(); var same = 0; var before = ""
-        for (d in 0L until 30) { val p = Almanac.pick(d, seen, book.pages); seen[d] = p.id; if (p.work.id == before) same++; before = p.work.id }
+        for (d in 0L until 330) { val p = Almanac.pick(d, seen, book.pages); seen[d] = p.id; if (p.work.id == before) same++; before = p.work.id }
         assertEquals(0, same)
     }
 

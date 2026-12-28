@@ -185,7 +185,9 @@ private fun PageScreen(store: Store, w: Words, lang: String, day: Long, synced: 
     }
     if (note) ModalBottomSheet({ note = false }, containerColor = Stock, scrimColor = Color.Black.copy(alpha = .25f), dragHandle = null, shape = androidx.compose.ui.graphics.RectangleShape) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(32.dp, 32.dp, 32.dp, 24.dp)) {
-            Text(whole(page.note[lang]), fontSize = 18.sp, lineHeight = 32.sp)
+            // 문장에 덧붙일 말이 있으면 그것을, 책 이야기는 언제나 뒤에
+            page.note?.let { Text(whole(it[lang]), fontSize = 18.sp, lineHeight = 32.sp); Spacer(Modifier.height(20.dp)) }
+            Text(whole(page.work.about[lang]), fontSize = if (page.note == null) 18.sp else 15.sp, lineHeight = if (page.note == null) 32.sp else 26.sp)
             Spacer(Modifier.height(28.dp)); HorizontalDivider(color = Rule); Spacer(Modifier.height(18.dp))
             Text(page.source, fontSize = 15.sp, lineHeight = 25.sp, fontFamily = remember { FontFamily(Press.face(c, "ko", false)) })
             Spacer(Modifier.height(10.dp))

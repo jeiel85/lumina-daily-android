@@ -14,10 +14,10 @@ class Tongue(private val m: Map<String, String>) {
 
 val LANGS = listOf("ko", "en", "ja", "zh")
 
-class Work(val id: String, val title: Tongue, val who: Tongue, val era: Tongue)
+class Work(val id: String, val title: Tongue, val who: Tongue, val era: Tongue, val about: Tongue)
 
 /** 책 한 장. text 의 줄은 손으로 나눈 것이다. */
-class Page(val id: String, val work: Work, val place: Tongue, val source: String, private val text: Tongue, val note: Tongue) {
+class Page(val id: String, val work: Work, val place: Tongue, val source: String, private val text: Tongue, val note: Tongue?) {
     fun lines(lang: String): List<String> = text[lang].split('/')
     fun plain(lang: String): String = lines(lang).joinToString(if (lang == "ja" || lang == "zh") "" else " ")
 
@@ -48,13 +48,13 @@ class Book(val pages: List<Page>) {
             val ws = root.getJSONObject("works")
             val works = ws.keys().asSequence().associateWith { k ->
                 val w = ws.getJSONObject(k)
-                Work(k, Tongue.of(w), Tongue.of(w.getJSONObject("who")), Tongue.of(w.getJSONObject("when")))
+                Work(k, Tongue.of(w), Tongue.of(w.getJSONObject("who")), Tongue.of(w.getJSONObject("when")), Tongue.of(w.getJSONObject("about")))
             }
             val ps = root.getJSONArray("pages")
             return Book(List(ps.length()) { i ->
                 val p = ps.getJSONObject(i)
                 Page(p.getString("id"), works.getValue(p.getString("work")), Tongue.of(p.getJSONObject("loc")),
-                    p.getString("src"), Tongue.of(p), Tongue.of(p.getJSONObject("note")))
+                    p.getString("src"), Tongue.of(p), p.optJSONObject("note")?.let { Tongue.of(it) })
             })
         }
     }
@@ -70,8 +70,9 @@ object Almanac {
         val last = HashMap<String, Long>()
         for ((d, id) in seen) if (d < day) last[id] = maxOf(last[id] ?: Long.MIN_VALUE, d)
         val before = seen[day - 1]?.let { id -> pages.find { it.id == id }?.work?.id }
-        return pages.sortedWith(compareBy({ last[it.id] ?: Long.MIN_VALUE }, { mix(it.id) }))
-            .let { order -> order.take(12).firstOrNull { it.work.id != before } ?: order.first() }
+        val unseen = pages.filter { it.id !in last }.sortedBy { mix(it.id) }
+        val order = unseen.ifEmpty { pages.sortedBy { last[it.id] }.take(12) }
+        return order.firstOrNull { it.work.id != before } ?: order.first()
     }
 
     private fun mix(id: String): Int { var h = 0x2f; for (c in id) h = (h xor c.code) * 0x01000193; return h xor (h ushr 13) }
