@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:S;src:url(/fonts/NotoSerifKR-VF.ttf);font-weight:200 900}body{margin:0;background:#222;display:flex;gap:12px}</style><body><script type=module>
+const frag=await (await fetch('/raw/paper.frag')).text();
+const D=2.625,W=1080,H=2340;await document.fonts.load('500 40px S','가');await document.fonts.load('300 40px S','가');
+const Q=[["배우고 때로","익히면 또한","기쁘지 아니한가"],"學而時習之 不亦說乎","논어","학이편 1장"];
+function press(){const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c.getContext('2d')};
+ const r=mk(),b=mk();const T=(g,s,x,y,z,w,sp=0,al='left')=>{g.font=`${w} ${z*D}px S`;g.letterSpacing=sp*D+'px';g.textAlign=al;g.fillStyle='#fff';g.fillText(s,x*D,y*D)};
+ Q[0].forEach((s,i)=>T(r,s,32,330+i*62,41,600,-1));
+ T(r,Q[1],33,528,16,400,1);T(r,Q[2],33,598,15,700);T(r,Q[3],33,620,13,400);
+ T(b,"28",26,196,150,300,-6); T(r,"12월",34,60,14,600);T(r,"월요일",379,60,14,400,0,'right');
+ const sm=mk();sm.drawImage(r.canvas,0,0);sm.globalCompositeOperation='destination-in';sm.fillStyle='rgba(0,0,0,.38)';sm.fillRect(0,0,W,H);sm.globalCompositeOperation='source-over';sm.drawImage(r.canvas,0,270*D,W,220*D,0,270*D,W,220*D);const out=mk(),id=out.createImageData(W,H),R=r.getImageData(0,0,W,H).data;
+ const bl=mk();bl.filter=`blur(${.55*D}px)`;bl.drawImage(sm.canvas,0,0);const G=bl.getImageData(0,0,W,H).data;
+ const b2=mk();b2.filter=`blur(${.8*D}px)`;b2.drawImage(b.canvas,0,0);const B=b2.getImageData(0,0,W,H).data;
+ for(let i=0;i<id.data.length;i+=4){id.data[i]=R[i+3];id.data[i+1]=G[i+3];id.data[i+2]=B[i+3];id.data[i+3]=255}return id}
+const tex=press();
+const P={morning:{l:[.02,.05],h:.42,lamp:0,p:[.955,.935,.89],s:[1.06,1.0,.90],d:[.69,.71,.76]},
+ noon:{l:[.62,-.02],h:.75,lamp:0,p:[.955,.94,.905],s:[1.04,1.02,.98],d:[.70,.73,.77]},
+ dusk:{l:[1.02,.30],h:.30,lamp:0,p:[.95,.92,.87],s:[1.10,.86,.62],d:[.60,.53,.59]},
+ night:{l:[.60,.40],h:.40,lamp:1,p:[.93,.89,.82],s:[1.02,.82,.58],d:[.10,.10,.14]},
+ opening:{l:[.02,.05],h:.42,lamp:0,open:.42,p:[.955,.935,.89],s:[1.06,1.0,.90],d:[.69,.71,.76]}};
+for(const k in P){const v=P[k],c=document.createElement('canvas');c.width=W;c.height=H;c.style.height='1040px';document.body.append(c);
+ const g=c.getContext('webgl2',{preserveDrawingBuffer:true}),pr=g.createProgram();
+ for(const [t,s] of [[g.VERTEX_SHADER,`#version 300 es
+out vec2 vUv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);vUv=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}`],[g.FRAGMENT_SHADER,frag]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.log('ERR',g.getShaderInfoLog(o));g.attachShader(pr,o)}
+ g.linkProgram(pr);g.useProgram(pr);g.viewport(0,0,W,H);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,tex);
+ for(const q of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,q,g.LINEAR);for(const q of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,q,g.CLAMP_TO_EDGE);
+ const u=(n,...a)=>g['uniform'+a.length+'f'](g.getUniformLocation(pr,n),...a);
+ u('uSize',W,H);u('uLight',...v.l);u('uHeight',v.h);u('uOpen',v.open??1);u('uLamp',v.lamp);u('uDpi',D);u('uPaper',...v.p);u('uInk',.12,.115,.13);u('uSun',...v.s);u('uShade',...v.d);g.drawArrays(g.TRIANGLES,0,3)}
+document.title='ready';
+</script>

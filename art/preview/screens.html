@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#222;display:flex;gap:10px;align-items:flex-start}canvas{display:block}</style><body><script type=module>
+// 앱의 Press.kt 가 짠 판(android/app/build/press)을 앱과 같은 셰이더로 찍는다
+const frag=await (await fetch('/raw/paper.frag')).text();
+const M={l:[.02,.05],h:.42,lamp:0,p:[.955,.935,.89],s:[1.06,1.0,.90],d:[.69,.71,.76]},N={l:[.62,-.02],h:.75,lamp:0,p:[.955,.94,.905],s:[1.04,1.02,.98],d:[.70,.73,.77]},
+D={l:[1.02,.30],h:.32,lamp:0,p:[.95,.92,.87],s:[1.10,.86,.62],d:[.60,.53,.59]},L={l:[.60,.40],h:.40,lamp:1,p:[.93,.89,.82],s:[1.02,.82,.58],d:[.10,.10,.14]};
+for(const [n,v,dp,css] of [['an-learn-ko',M,2.625,900],['wa-drum-en',N,2.625,900],['lz-water-ja',D,2.625,900],['yun-star-ko',L,2.625,900],['zz-frog-zh',N,2.625,900],['tablet',D,2.5,900],['card',L,2.6,900],['widget',M,2.6,190]]){
+ const im=new Image();im.src='/press/'+n+'.png';await im.decode();const W=im.width,H=im.height,c=document.createElement('canvas');c.width=W;c.height=H;c.style.height=css+'px';document.body.append(c);
+ const g=c.getContext('webgl2',{preserveDrawingBuffer:true}),pr=g.createProgram();
+ for(const [t,s] of [[g.VERTEX_SHADER,`#version 300 es
+out vec2 vUv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);vUv=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}`],[g.FRAGMENT_SHADER,frag]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.log('ERR',g.getShaderInfoLog(o));g.attachShader(pr,o)}
+ g.linkProgram(pr);g.useProgram(pr);g.viewport(0,0,W,H);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);
+ for(const q of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,q,g.LINEAR);for(const q of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,q,g.CLAMP_TO_EDGE);
+ const u=(n,...a)=>g['uniform'+a.length+'f'](g.getUniformLocation(pr,n),...a);
+ u('uSize',W,H);u('uLight',...v.l);u('uHeight',v.h);u('uOpen',1);u('uLamp',v.lamp);u('uDpi',dp);u('uPaper',...v.p);u('uInk',.12,.115,.13);u('uSun',...v.s);u('uShade',...v.d);g.drawArrays(g.TRIANGLES,0,3)}
+document.title='ready';
+</script>

@@ -1,0 +1,12 @@
+{
+"analects":{"ko":"논어","en":"The Analects","ja":"論語","zh":"论语","who":{"ko":"공자와 제자들","en":"Confucius and his students","ja":"孔子と弟子たち","zh":"孔子及其弟子"},"when":{"ko":"기원전 5세기 무렵","en":"c. 5th century BC","ja":"紀元前5世紀ごろ","zh":"约公元前5世纪"}},
+"laozi":{"ko":"도덕경","en":"Tao Te Ching","ja":"老子道徳経","zh":"道德经","who":{"ko":"노자","en":"Laozi","ja":"老子","zh":"老子"},"when":{"ko":"기원전 4세기 무렵","en":"c. 4th century BC","ja":"紀元前4世紀ごろ","zh":"约公元前4世纪"}},
+"mencius":{"ko":"맹자","en":"Mencius","ja":"孟子","zh":"孟子","who":{"ko":"맹자","en":"Mencius","ja":"孟子","zh":"孟子"},"when":{"ko":"기원전 4세기","en":"4th century BC","ja":"紀元前4世紀","zh":"公元前4世纪"}},
+"zhuangzi":{"ko":"장자","en":"Zhuangzi","ja":"荘子","zh":"庄子","who":{"ko":"장주","en":"Zhuang Zhou","ja":"荘周","zh":"庄周"},"when":{"ko":"기원전 4세기 무렵","en":"c. 4th century BC","ja":"紀元前4世紀ごろ","zh":"约公元前4世纪"}},
+"yun":{"ko":"하늘과 바람과 별과 시","en":"Sky, Wind, Star and Poem","ja":"空と風と星と詩","zh":"天、风、星与诗","who":{"ko":"윤동주","en":"Yun Dong-ju","ja":"尹東柱","zh":"尹东柱"},"when":{"ko":"1948년 출간","en":"published 1948","ja":"1948年刊","zh":"1948年出版"}},
+"sowol":{"ko":"진달래꽃","en":"Azaleas","ja":"つつじの花","zh":"金达莱花","who":{"ko":"김소월","en":"Kim Sowol","ja":"金素月","zh":"金素月"},"when":{"ko":"1925년","en":"1925","ja":"1925年","zh":"1925年"}},
+"walden":{"ko":"월든","en":"Walden","ja":"ウォールデン","zh":"瓦尔登湖","who":{"ko":"헨리 데이비드 소로","en":"Henry David Thoreau","ja":"ヘンリー・デイヴィッド・ソロー","zh":"亨利·戴维·梭罗"},"when":{"ko":"1854년","en":"1854","ja":"1854年","zh":"1854年"}},
+"emerson":{"ko":"에세이 제1집","en":"Essays: First Series","ja":"エッセイ第一集","zh":"随笔第一集","who":{"ko":"랄프 왈도 에머슨","en":"Ralph Waldo Emerson","ja":"ラルフ・ワルド・エマーソン","zh":"拉尔夫·沃尔多·爱默生"},"when":{"ko":"1841년","en":"1841","ja":"1841年","zh":"1841年"}},
+"meditations":{"ko":"명상록","en":"Meditations","ja":"自省録","zh":"沉思录","who":{"ko":"마르쿠스 아우렐리우스","en":"Marcus Aurelius","ja":"マルクス・アウレリウス","zh":"马可·奥勒留"},"when":{"ko":"2세기","en":"2nd century","ja":"2世紀","zh":"2世纪"}},
+"dickinson":{"ko":"시집","en":"Poems","ja":"詩集","zh":"诗集","who":{"ko":"에밀리 디킨슨","en":"Emily Dickinson","ja":"エミリー・ディキンソン","zh":"艾米莉·狄金森"},"when":{"ko":"1890년 출간","en":"published 1890","ja":"1890年刊","zh":"1890年出版"}}
+}

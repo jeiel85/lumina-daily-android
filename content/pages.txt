@@ -1,0 +1,515 @@
+an-learn | an1 | analects
+학이편 1장 | Book 1, 1 | 学而第一・1 | 学而篇 第1章
+學而時習之，不亦說乎？
+배우고 때로/익히면 또한/기쁘지 아니한가
+To learn, and in time/to practise it:/is that not a joy?
+学びて時に/これを習う/また説ばしからずや
+学了又时常温习/不也是/愉快的事吗
+논어의 첫 문장이다. 習은 어린 새가 날갯짓을 되풀이하는 모양에서 온 글자다.
+The first line of the Analects. The character for "practise" pictures a young bird trying its wings.
+論語の冒頭の一文。「習」は、ひな鳥が羽ばたきを繰り返すさまから来た字とされる。
+《论语》开篇第一句。“習”字原指幼鸟反复练习飞翔。
+
+an-known | an1 | analects
+학이편 16장 | Book 1, 16 | 学而第一・16 | 学而篇 第16章
+不患人之不己知，患不知人也。
+남이 나를 몰라주는 것을/걱정하지 말고/내가 남을 모르는 것을/걱정하라
+Do not worry that others/do not know you./Worry that you/do not know them.
+人の己を知らざるを/患えず/人を知らざるを/患う
+不怕别人/不了解自己/只怕自己/不了解别人
+학이편의 맨 끝에 놓인 말이다. 첫 장의 '남이 알아주지 않아도 성내지 않는다'와 짝을 이룬다.
+It closes Book 1, answering the opening chapter, where the gentleman is not angered at being unrecognised.
+学而篇の結び。冒頭の章の「人知らずして慍らず」と呼応する。
+此句为学而篇的结尾，与首章“人不知而不愠”前后呼应。
+
+an-old | an2 | analects
+위정편 11장 | Book 2, 11 | 為政第二・11 | 为政篇 第11章
+溫故而知新，可以爲師矣。
+옛것을 익혀/새것을 알면/스승이 될 만하다
+Warm up the old/and know the new:/then you can teach.
+故きを温ねて/新しきを知る/以て師と為るべし
+温习旧的/而能知道新的/就可以做老师了
+온고지신의 출처다. 溫은 식은 음식을 다시 데운다는 뜻으로 풀기도 한다.
+The word for "review" is literally "to warm", as one reheats food that has gone cold.
+「温故知新」の出典。「温」は冷めたものを温め直す意とも解される。
+成语“温故知新”的出处。“溫”也有把冷食重新加热之意。
+
+an-think | an2 | analects
+위정편 15장 | Book 2, 15 | 為政第二・15 | 为政篇 第15章
+學而不思則罔，思而不學則殆。
+배우기만 하고/생각하지 않으면 어둡고/생각만 하고/배우지 않으면 위태롭다
+To learn without thinking/is to be lost./To think without learning/is to be in danger.
+学びて思わざれば/則ち罔し/思いて学ばざれば/則ち殆うし
+只学不想/就会迷惘/只想不学/就会危险
+罔은 그물에 걸린 듯 갈피를 못 잡는 상태, 殆는 발 디딜 곳이 불안한 상태를 가리킨다.
+"Lost" here is a character that also means a net: caught, with no way to see out.
+「罔」は網にかかったように道理が見えないさま、「殆」は足もとの危ういさま。
+“罔”如陷入网中不得要领，“殆”指立足不稳。
+
+an-know | an2 | analects
+위정편 17장 | Book 2, 17 | 為政第二・17 | 为政篇 第17章
+知之爲知之，不知爲不知，是知也。
+아는 것을 안다 하고/모르는 것을 모른다 하는 것/그것이 아는 것이다
+To say you know what you know/and do not know what you don't:/that is knowing.
+知るを知ると為し/知らざるを知らずと為す/是れ知るなり
+知道就是知道/不知道就是不知道/这就是智慧
+성미가 급하고 용맹했던 제자 자로에게 한 말이다.
+Said to Zilu, the boldest and most impatient of the students.
+血気にはやる弟子、子路に向けた言葉。
+这是孔子对性急勇猛的弟子子路说的话。
+
+an-morning | an4 | analects
+이인편 8장 | Book 4, 8 | 里仁第四・8 | 里仁篇 第8章
+朝聞道，夕死可矣。
+아침에 도를 들으면/저녁에 죽어도 좋다
+Hear the Way in the morning/and you may die/content that evening.
+朝に道を聞かば/夕べに死すとも/可なり
+早晨得知真理/当晚死去/也可以
+일곱 글자뿐인 장이다. 무엇이 도인지는 덧붙이지 않았다.
+The whole chapter is seven characters long. It does not say what the Way is.
+わずか七字の章。「道」が何かは語られていない。
+全章只有七个字，并没有说明“道”是什么。
+
+an-neighbor | an4 | analects
+이인편 25장 | Book 4, 25 | 里仁第四・25 | 里仁篇 第25章
+德不孤，必有鄰。
+덕은 외롭지 않다/반드시/이웃이 있다
+Virtue is never alone./It always/has neighbours.
+徳は孤ならず/必ず隣あり
+有德的人不会孤单/一定有/同伴
+집과 가게에 걸던 현판 글귀로도 오래 쓰였다.
+For centuries this line was carved on boards and hung in homes across East Asia.
+額や掛け軸の言葉としても長く親しまれてきた。
+这句话长久以来常被写成匾额悬挂。
+
+an-enjoy | an6 | analects
+옹야편 20장 | Book 6, 20 | 雍也第六・20 | 雍也篇 第20章
+知之者不如好之者，好之者不如樂之者。
+아는 사람은/좋아하는 사람만 못하고/좋아하는 사람은/즐기는 사람만 못하다
+Knowing it/is less than loving it./Loving it/is less than delighting in it.
+これを知る者は/好む者に如かず/好む者は/楽しむ者に如かず
+知道它的人/不如喜爱它的人/喜爱它的人/不如以它为乐的人
+'그것'이 무엇인지 원문은 밝히지 않는다. 주석가들은 대개 배움으로 풀었다.
+The text never says what "it" is. Most commentators have taken it to be learning.
+「これ」が何かは原文に示されない。多くの注釈は学問と解する。
+原文没有说明“之”指什么，注家多解作学问。
+
+an-three | an7 | analects
+술이편 22장 | Book 7, 22 | 述而第七・22 | 述而篇 第22章
+三人行，必有我師焉。
+세 사람이 길을 가면/그 가운데 반드시/내 스승이 있다
+Where three walk together/there is surely/a teacher for me.
+三人行えば/必ず我が師有り
+几个人一起走路/其中一定有/我的老师
+바로 이어 '좋은 점은 따르고 좋지 않은 점은 고친다'고 했다. 못난 사람도 스승인 셈이다.
+He goes on: follow what is good in them, and correct in yourself what is not. Both are teachers.
+続けて「善い点は従い、善くない点は改める」と言う。欠点もまた師となる。
+下文说“择其善者而从之，其不善者而改之”，不足之处同样可以为师。
+
+an-river | an9 | analects
+자한편 17장 | Book 9, 17 | 子罕第九・17 | 子罕篇 第17章
+逝者如斯夫！不舍晝夜。
+가는 것이/이와 같구나/밤낮을/쉬지 않는다
+It passes on like this,/never resting,/day or night.
+逝く者は/斯くの如きか/昼夜を舎かず
+流逝的一切/就像这河水/昼夜不停
+냇가에 서서 한 말이다. 세월을 탄식한 것인지 쉬지 않음을 기린 것인지 풀이가 갈린다.
+Spoken beside a river. Readers still disagree: is it grief for time, or praise for what never stops?
+川のほとりでの言葉。時の嘆きか、たゆまぬことへの賛嘆か、解釈は分かれる。
+孔子在河边所说。是感叹时光，还是赞美不息，历来解释不一。
+
+an-pine | an9 | analects
+자한편 28장 | Book 9, 28 | 子罕第九・28 | 子罕篇 第28章
+歲寒，然後知松柏之後凋也。
+날이 추워진 뒤에야/소나무와 잣나무가/늦게 시드는 것을 안다
+Only when the year turns cold/do we see that pine and cypress/are the last to fade.
+歳寒くして/然る後に松柏の/彫むに後るるを知る
+天气冷了/才知道松柏/是最后凋零的
+추사 김정희의 '세한도'가 이 구절에서 이름을 얻었다.
+Kim Jeong-hui took the title of his 1844 painting "Winter Scene" from this line.
+朝鮮の書家、金正喜の「歳寒図」はこの句に題を取る。
+朝鲜书法家金正喜的《岁寒图》即取名于此句。
+
+an-do | an12 | analects
+안연편 2장 | Book 12, 2 | 顔淵第十二・2 | 颜渊篇 第2章
+己所不欲，勿施於人。
+내가 바라지 않는 것을/남에게/하지 마라
+What you do not want/for yourself,/do not do to others.
+己の欲せざる所は/人に施すこと勿かれ
+自己不想要的/不要/加给别人
+위령공편에도 같은 말이 나온다. 평생 지킬 한마디를 묻는 자공에게 준 답이다.
+It appears again in Book 15, as the answer to a student who asked for one word to live by.
+衛霊公篇にも同じ言葉がある。生涯守るべき一語を問う子貢への答えである。
+卫灵公篇中再次出现，是孔子对子贡“有一言而可以终身行之者乎”的回答。
+
+an-harmony | an13 | analects
+자로편 23장 | Book 13, 23 | 子路第十三・23 | 子路篇 第23章
+君子和而不同，小人同而不和。
+군자는 어울리되 같지 않고/소인은 같되/어울리지 못한다
+The noble are in harmony,/not the same./The small are the same,/not in harmony.
+君子は和して同ぜず/小人は同じて和せず
+君子和谐/而不盲从/小人盲从/而不和谐
+和는 서로 다른 맛이 어우러진 국에, 同은 물에 물을 탄 것에 견주곤 했다.
+An old gloss: harmony is a soup of different flavours; sameness is water added to water.
+「和」は異なる味の調和した羹、「同」は水に水を加えることに喩えられた。
+古人以调和五味的羹汤比喻“和”，以水加水比喻“同”。
+
+an-mistake | an15 | analects
+위령공편 30장 | Book 15, 30 | 衛霊公第十五・30 | 卫灵公篇 第30章
+過而不改，是謂過矣。
+잘못하고도/고치지 않는 것/그것을/잘못이라 한다
+To err/and not to mend it:/that is what/is called an error.
+過ちて改めざる/是れを過ちと謂う
+有了过错/却不改正/这才叫做/过错
+장 번호는 판본에 따라 29장이나 30장으로 적는다.
+Editions number this chapter either 29 or 30.
+章の番号は版により29または30とされる。
+此章在不同版本中编为第29章或第30章。
+
+lz-water | laozi | laozi
+8장 | Chapter 8 | 第八章 | 第八章
+上善若水。水善利萬物而不爭
+가장 좋은 것은/물과 같다/만물을 이롭게 하면서/다투지 않는다
+The highest good/is like water:/it helps all things/and does not contend.
+上善は水の若し/水は善く万物を利して/争わず
+最高的善像水一样/滋养万物/而不相争
+이어지는 문장은 '사람들이 싫어하는 낮은 곳에 머문다'이다.
+The next line adds that water settles in the low places people disdain.
+続く句は「衆人の悪む所に処る」。水は人の嫌う低い所にとどまる。
+下一句是“处众人之所恶”，水停留在人们厌弃的低处。
+
+lz-empty | laozi | laozi
+11장 | Chapter 11 | 第十一章 | 第十一章
+埏埴以為器，當其無，有器之用。
+흙을 빚어 그릇을 만든다/그 빈 곳이 있어/그릇의 쓸모가 있다
+Clay is shaped into a bowl./It is the empty part/that makes it useful.
+埴を埏ねて器を為る/其の無に当たりて/器の用有り
+揉土做成器皿/正因中间是空的/才有器皿的用处
+수레바퀴의 구멍, 그릇의 속, 방의 문과 창을 차례로 든 장의 둘째 비유다.
+Second of three examples in the chapter: the hub of a wheel, the hollow of a bowl, the door of a room.
+車輪の穴、器のくぼみ、部屋の戸と窓。三つの喩えの二番目にあたる。
+本章依次举车毂、器皿、门窗三例，此为第二例。
+
+lz-knowself | laozi | laozi
+33장 | Chapter 33 | 第三十三章 | 第三十三章
+知人者智，自知者明。
+남을 아는 사람은/지혜롭고/자신을 아는 사람은/밝다
+Who knows others/is clever./Who knows himself/has light.
+人を知る者は智/自ら知る者は明
+了解别人的人/聪明/了解自己的人/明亮
+明은 해와 달을 나란히 둔 글자다. 지혜와 밝음을 다른 말로 나누었다.
+The word for light, 明, sets the sun beside the moon. Laozi keeps it apart from mere cleverness.
+「明」は日と月を並べた字。老子は智と明を言い分けている。
+“明”字由日月组成。老子把智与明区分开来。
+
+lz-vessel | laozi | laozi
+41장 | Chapter 41 | 第四十一章 | 第四十一章
+大器晚成
+큰 그릇은/늦게 이루어진다
+The great vessel/is late/in the making.
+大器は/晩成す
+大的器物/最后才完成
+대기만성의 출처다. 더 오래된 백서본에는 免成, 곧 '이루어짐이 없다'로 적혀 있다.
+In an older silk manuscript the line reads differently: the great vessel is never finished.
+より古い帛書本では「免成」とあり、大きな器は完成することがない、と読める。
+更早的帛书本作“大器免成”，意为大器无需完成。
+
+lz-enough | laozi | laozi
+44장 | Chapter 44 | 第四十四章 | 第四十四章
+知足不辱，知止不殆，可以長久。
+넉넉함을 알면 욕되지 않고/멈출 줄 알면 위태롭지 않아/오래갈 수 있다
+Know enough: no disgrace./Know when to stop: no danger./So you may last.
+足るを知れば辱められず/止まるを知れば殆うからず/以て長久なるべし
+知道满足就不受辱/知道停止就没有危险/可以长久
+이름과 몸, 몸과 재물 가운데 무엇이 더 가까운지 묻는 장의 마지막 문장이다.
+The chapter opens with a question: your name or your self, which is closer to you?
+「名と身といずれか親しき」と問いかける章の結び。
+本章以“名与身孰亲”发问，以此句作结。
+
+lz-step | laozi | laozi
+64장 | Chapter 64 | 第六十四章 | 第六十四章
+千里之行，始於足下。
+천 리 길도/발밑에서/시작된다
+A journey of a thousand li/begins/beneath your feet.
+千里の行も/足下より始まる
+千里的路程/从脚下/开始
+흔히 '첫걸음에서 시작된다'로 옮기지만 원문은 '발아래'다.
+Usually rendered "with a single step", but the original says "under the foot".
+「一歩から」と訳されることが多いが、原文は「足の下」である。
+常被理解为“从第一步开始”，原文说的是“足下”。
+
+me-heart | me4 | mencius
+이루 상편 | Li Lou I | 離婁上 | 离娄上
+愛人不親反其仁
+남을 사랑해도/가까워지지 않거든/내 사랑을/돌아보라
+If you love others/and they do not draw near,/look again/at your love.
+人を愛して親しまずんば/其の仁に反れ
+爱别人/别人却不亲近/就反省/自己的仁爱
+이어서 '예를 다해도 답이 없거든 그 공경을 돌아보라'고 했다.
+Mencius goes on: if your courtesy goes unanswered, look again at your respect.
+続けて「人に礼して答えられずんば、其の敬に反れ」と言う。
+下文还说“礼人不答反其敬”。
+
+me-bear | me6 | mencius
+고자 하편 | Gaozi II | 告子下 | 告子下
+生於憂患而死於安樂也
+근심 속에서/살고/안락 속에서/죽는다
+We live/through hardship/and die/of comfort.
+憂患に生き/安楽に死す
+忧患使人生存/安乐使人灭亡
+밭을 갈다, 성벽을 쌓다, 옥에 갇혔다 등용된 여섯 사람의 이야기 끝에 나온다.
+It ends a passage on six men raised to office from fields, walls, a prison and a market.
+畑や城壁の普請場、獄中から登用された六人の話の結びにある。
+此句出自列举舜、傅说等六人起于困苦的一段文字的结尾。
+
+zz-frog | zz17 | zhuangzi
+추수편 | Autumn Floods | 秋水篇 | 秋水篇
+井蛙不可以語於海者，拘於墟也
+우물 안 개구리에게/바다를 말할 수 없는 것은/제 사는 곳에/갇혀 있기 때문이다
+You cannot tell/a frog in a well of the sea./He is held/by the place he lives in.
+井の中の蛙に/海を語れぬのは/居場所に/とらわれているから
+不能对井底之蛙/谈论大海/因为它受限于/居住的地方
+가을 물이 불어 으스대던 황하의 신이 바다를 처음 보고 듣는 말이다.
+Said to the god of the Yellow River, swollen and proud, on the day he first sees the sea.
+秋の増水で得意になった黄河の神が、初めて海を見て聞かされる言葉。
+河伯因秋水暴涨而自得，初见大海时，北海若对他说了这番话。
+
+zz-road | zz2 | zhuangzi
+제물론 | On the Equality of Things | 斉物論 | 齐物论
+道行之而成
+길은/걸어 다녀서/이루어진다
+A road is made/by people/walking it.
+道は/これを行きて/成る
+路/是人走/出来的
+여기서 道는 사람이 다니는 길과 이치로서의 도를 함께 가리킨다.
+The word is dao: both an ordinary road and the Way.
+この「道」は、人の歩く道と、理としての道の両方を指す。
+这里的“道”兼指人走的路与作为道理的道。
+
+yun-leaf | yunseo | yun
+서시 | Prologue | 序詩 | 序诗
+잎새에 이는 바람에도 나는 괴로워했다.
+잎새에 이는/바람에도/나는 괴로워했다
+Even at the wind/stirring in the leaves/I felt pain.
+葉あいに起こる/風にさえ/私は心を痛めた
+就连叶间/吹起的风/也使我痛苦
+1941년 11월 20일에 썼다. 시집은 그가 옥에서 숨지고 세 해 뒤인 1948년에 나왔다.
+Dated 20 November 1941. The book came out in 1948, three years after he died in prison.
+1941年11月20日の作。詩集は獄死の三年後、1948年に刊行された。
+写于1941年11月20日。诗集于他狱中去世三年后的1948年出版。
+
+yun-star | yunseo | yun
+서시 | Prologue | 序詩 | 序诗
+별을 노래하는 마음으로 모든 죽어가는것을 사랑해야지
+별을 노래하는 마음으로/모든 죽어가는 것을/사랑해야지
+With a heart that sings the stars/I will love/all things that are dying.
+星をうたう心で/すべての死にゆくものを/愛さねば
+以歌唱星星的心/去爱/一切正在死去的
+시집의 맨 앞에 제목 없이 놓였던 글이라 뒤에 '서시'로 불리게 되었다.
+It stood untitled at the front of his manuscript; "Prologue" is the name later readers gave it.
+自選詩集の巻頭に置かれた文章で、のちに「序詩」と呼ばれるようになった。
+此诗原置于自选诗稿卷首，后来被称为“序诗”。
+
+yun-newroad | yunroad | yun
+새로운 길 | A New Road | 新しい道 | 新的路
+나의 길은 언제나 새로운 길 오늘도…… 내일도……
+나의 길은/언제나 새로운 길/오늘도/내일도
+My road is always/a new road,/today/and tomorrow.
+私の道は/いつも新しい道/今日も/明日も
+我的路/永远是新的路/今天也是/明天也是
+1938년 5월 10일, 연희전문에 입학한 첫 봄에 썼다.
+Written on 10 May 1938, in his first spring at college in Seoul.
+1938年5月10日、延禧専門学校に入った最初の春の作。
+写于1938年5月10日，他进入延禧专门学校的第一个春天。
+
+yun-night | yunbyeol | yun
+별 헤는 밤 | Counting the Stars at Night | 星を数える夜 | 数星星的夜
+별 하나에 아름다운 말 한마디씩 불러 봅니다.
+별 하나에/아름다운 말/한마디씩/불러 봅니다
+For each star/I call out/one beautiful word.
+星ひとつに/美しい言葉を/ひとつずつ/呼んでみます
+对着每一颗星/我轻唤/一个美丽的词
+이어서 소학교 동무, 이웃 사람들, 비둘기와 노새, 릴케의 이름을 부른다.
+He then names schoolfriends, poor neighbours, a dove, a mule, and Rilke.
+続いて小学校の友、隣人、鳩やラバ、リルケの名が呼ばれる。
+接着他唤出小学同窗、穷邻居、鸽子、骡子和里尔克的名字。
+
+yun-lost | yungil | yun
+길 | The Road | 道 | 路
+내가 사는것은 다만, 잃은것을 찾는 까닭입니다.
+내가 사는 것은/다만/잃은 것을/찾는 까닭입니다
+If I live,/it is only/to look for/what I have lost.
+私が生きるのは/ただ/失ったものを/探すためです
+我活着/只是为了/寻找/失去的东西
+첫 연은 '잃어버렸습니다'로 시작한다. 무엇을 잃었는지는 끝까지 말하지 않는다.
+The poem begins "I have lost it", and never says what.
+「失くしてしまいました」と始まるが、何を失くしたかは最後まで語られない。
+诗以“丢失了”开头，却始终没有说丢失的是什么。
+
+so-forget | somot | sowol
+못 잊어 | Unforgotten | 忘れられず | 难忘
+사노라면 잊힐 날 있으리다.
+사노라면/잊힐 날/있으리다
+Go on living,/and a day will come/when it is forgotten.
+生きていれば/忘れられる日も/ありましょう
+活下去/总会有/忘却的一天
+그러나 시는 '못 잊는데 어쩌면 생각이 떠지나요'라는 되물음으로 끝난다.
+But the poem ends by asking back: how could the thought ever leave?
+けれども詩は、忘れられないのにどうして思いが離れようか、と問い返して終わる。
+然而诗的结尾反问：既然忘不了，思念又怎会离去。
+
+wa-woods | walden | walden
+2장 살았던 곳, 살았던 이유 | Where I Lived, and What I Lived For | 第2章 | 第2章
+I went to the woods because I wished to live deliberately
+내가 숲으로 간 것은/깨어 있는 정신으로/살고 싶어서였다
+I went to the woods/because I wished/to live deliberately.
+私が森へ行ったのは/思慮深く/生きたかったからだ
+我走进森林/因为我希望/从容审慎地生活
+소로는 1845년 7월 4일부터 두 해 두 달 이틀을 월든 호숫가 오두막에서 살았다.
+Thoreau lived in the cabin at Walden Pond for two years, two months and two days from 4 July 1845.
+ソローは1845年7月4日から二年二か月と二日、ウォールデン湖畔の小屋で暮らした。
+梭罗自1845年7月4日起，在瓦尔登湖畔的小屋住了两年两个月零两天。
+
+wa-day | walden | walden
+2장 살았던 곳, 살았던 이유 | Where I Lived, and What I Lived For | 第2章 | 第2章
+To affect the quality of the day, that is the highest of arts.
+하루의 질에/영향을 주는 것/그것이/가장 높은 예술이다
+To affect/the quality of the day,/that is/the highest of arts.
+一日の質を/変えること/それこそ/最高の芸術である
+影响一天的品质/那是/最高的艺术
+그림을 그리거나 조각을 새기는 재주보다 이것이 더 위에 있다고 말하는 대목이다.
+He has just been speaking of painting and carving, and sets this above them.
+絵や彫刻の才を語ったうえで、それより上にあるものとして挙げている。
+他先谈到绘画与雕刻的才能，然后说这一点高于它们。
+
+wa-detail | walden | walden
+2장 살았던 곳, 살았던 이유 | Where I Lived, and What I Lived For | 第2章 | 第2章
+Our life is frittered away by detail.
+우리의 삶은/자질구레한 일로/흩어져 없어진다
+Our life/is frittered away/by detail.
+私たちの人生は/細々としたことに/すり減らされている
+我们的生命/被琐事/消磨殆尽
+바로 뒤에 '단순하게, 단순하게, 단순하게'가 이어진다.
+What follows is the famous cry: "Simplicity, simplicity, simplicity!"
+この直後に「簡素に、簡素に、簡素に」と続く。
+紧接着就是那句“简单，简单，再简单”。
+
+wa-drum | walden | walden
+18장 맺는말 | Conclusion | 第18章 むすび | 第18章 结束语
+Let him step to the music which he hears, however measured or far away.
+그가 듣는 음악에/발을 맞추게 하라/박자가 어떻든/얼마나 멀든
+Let him step/to the music which he hears,/however measured/or far away.
+その人の聞く音楽に/歩みを合わせればよい/どんな拍子でも/どれほど遠くとも
+让他踏着/自己听见的音乐前进/无论节拍如何/无论多么遥远
+동료들과 걸음이 맞지 않는 사람은 다른 북소리를 듣고 있는지도 모른다는 말 뒤에 온다.
+It follows the thought that a man out of step may be hearing a different drummer.
+仲間と歩調の合わない人は別の太鼓を聞いているのかもしれない、という文に続く。
+前文说，一个人与同伴步调不一，也许是因为他听见了不同的鼓声。
+
+wa-star | walden | walden
+18장 맺는말 | Conclusion | 第18章 むすび | 第18章 结束语
+Only that day dawns to which we are awake.
+우리가/깨어 있는 날만이/밝아온다
+Only that day dawns/to which/we are awake.
+私たちが/目覚めている日だけが/明ける
+只有我们醒着的/那一天/才会破晓
+책의 마지막 문단이다. 끝 문장은 '태양은 새벽별일 뿐이다'이다.
+From the last paragraph of the book, which ends: "The sun is but a morning star."
+本の最後の段落。結びは「太陽は明けの明星にすぎない」。
+出自全书最后一段，结尾是“太阳不过是一颗晨星”。
+
+em-friend | emerson | emerson
+우정 | Friendship | 友情 | 友谊
+the only way to have a friend is to be one
+친구를 얻는/유일한 길은/친구가 되는 것이다
+The only way/to have a friend/is to be one.
+友を得る/ただ一つの道は/自ら友になること
+拥有朋友的/唯一方法/是自己成为朋友
+같은 문장의 앞부분은 '덕의 유일한 보상은 덕이다'이다.
+The same sentence begins: "The only reward of virtue is virtue."
+同じ文の前半は「徳の唯一の報いは徳である」。
+同一句的前半是“美德唯一的报偿就是美德”。
+
+em-trust | emerson | emerson
+자기 신뢰 | Self-Reliance | 自己信頼 | 论自助
+Trust thyself: every heart vibrates to that iron string.
+너 자신을 믿어라/모든 가슴은/그 쇠줄에 맞추어/울린다
+Trust thyself:/every heart vibrates/to that iron string.
+自分を信じよ/すべての心は/その鉄の弦に/共鳴する
+相信你自己/每颗心/都随那根铁弦/颤动
+쇠줄은 피아노 같은 악기의 현을 가리킨다.
+The iron string is that of an instrument, like a piano's.
+「鉄の弦」は、ピアノのような楽器の弦を思わせる。
+“铁弦”指乐器（如钢琴）的琴弦。
+
+em-great | emerson | emerson
+원 | Circles | 円 | 圆
+Nothing great was ever achieved without enthusiasm.
+위대한 것 가운데/열정 없이/이루어진 것은/없다
+Nothing great/was ever achieved/without enthusiasm.
+熱意なくして/成し遂げられた/偉大なものはない
+没有热情/从来成就不了/伟大的事
+삶은 새로운 원을 거듭 그리는 일이라고 말하는 글의 끝부분에 있다.
+Near the end of an essay that pictures life as the drawing of ever new circles.
+人生を新しい円を描き続けることに喩えた文章の終わり近くにある。
+出自一篇把人生比作不断画新圆的文章的结尾处。
+
+ma-hive | meditations | meditations
+6권 54 | Book 6, 54 | 第6巻 54 | 第6卷 54
+That which is not good for the swarm, neither is it good for the bee.
+벌떼에게/좋지 않은 것은/벌에게도/좋지 않다
+What is not good/for the swarm/is not good/for the bee.
+蜂の群れに/よくないものは/一匹の蜂にも/よくない
+对蜂群不好的/对一只蜜蜂/也不好
+황제가 자신에게 적은 글이다. 제목도 독자도 없던 공책이 책으로 남았다.
+The emperor wrote these notes to himself, in Greek, with no title and no reader in mind.
+皇帝が自分に宛ててギリシア語で書いた覚え書きで、もともと題はなかった。
+这是皇帝用希腊文写给自己的笔记，原本没有书名，也不为读者而写。
+
+ma-good | meditations | meditations
+10권 16 | Book 10, 16 | 第10巻 16 | 第10卷 16
+No longer talk at all about the kind of man that a good man ought to be, but be such.
+좋은 사람이 어떠해야 하는지/더는 말하지 말고/그런 사람이 되어라
+No longer talk/about what a good man/ought to be./Be such.
+よい人とはどうあるべきか/もう論じるのはやめて/そういう人であれ
+不要再谈论/好人应该是什么样/去做那样的人
+원문은 한 문장이다. 조지 롱의 1862년 영어 번역과 대조했다.
+A single sentence in the original. Checked against George Long's English of 1862.
+原文はただ一文。ジョージ・ロングの英訳(1862年)と照合した。
+原文只有一句，据乔治·朗1862年英译本核对。
+
+ma-rock | meditations | meditations
+4권 49 | Book 4, 49 | 第4巻 49 | 第4卷 49
+Be like the promontory against which the waves continually break
+파도가 끊임없이/부서지는/바닷가 바위처럼/서 있어라
+Be like the headland/against which the waves/continually break.
+波が絶えず/砕け散る/岬の岩のようであれ
+要像岬角一样/任海浪/不断拍打
+이어지는 말은 '바위는 굳게 서서 둘레의 사나운 물을 잠재운다'이다.
+The sentence goes on: it stands firm, and tames the fury of the water around it.
+続きは「岬は揺るがず立ち、まわりの荒れる水を鎮める」。
+下文是：它屹立不动，使周围汹涌的海水平息。
+
+di-hope | dickinson | dickinson
+희망 | Hope | 希望 | 希望
+Hope is the thing with feathers That perches in the soul
+희망은 깃털 달린 것/영혼에/내려앉아
+Hope is the thing/with feathers/that perches/in the soul
+希望は羽のあるもの/魂に/とまって
+希望是带羽毛的东西/栖息在/灵魂里
+새라는 말은 둘째 연에 가서야 나온다. 제목은 편집자들이 붙인 것이다.
+The word "bird" waits until the second stanza. The title was added by her editors.
+「鳥」という語は第二連まで出てこない。題は編者がつけたもの。
+“鸟”这个词到第二节才出现。标题是编者所加。
+
+di-vain | dickinson | dickinson
+삶 6 | Life, VI | 人生 六 | 生命 六
+If I can stop one heart from breaking, I shall not live in vain
+내가 한 사람의 가슴이/무너지는 것을 막을 수 있다면/나는 헛되이/사는 것이 아니리
+If I can stop/one heart from breaking,/I shall not/live in vain
+ひとつの心が/壊れるのを止められたら/私の生は/むだではない
+如果我能使一颗心/免于破碎/我就没有/虚度此生
+뒤에는 지친 울새 한 마리를 둥지에 올려 주는 일이 같은 무게로 놓인다.
+Later in the poem, lifting one fainting robin back to its nest counts for just as much.
+後半では、弱ったコマドリを巣に戻すことが同じ重さで語られる。
+诗的后半把帮一只昏倒的知更鸟回巢，看得同样重要。
