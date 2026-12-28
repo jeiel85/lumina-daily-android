@@ -1,0 +1,47 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:S;src:url(/fonts/NotoSerifKR-VF.ttf);font-weight:200 900}
+body{margin:0;background:#555;font-family:S;word-break:keep-all}
+.s{position:relative;overflow:hidden;width:1080px;height:1920px;background:#24211f;color:#efe4d0;margin-bottom:20px}
+.s h1{position:absolute;left:80px;right:80px;top:92px;margin:0;font-size:66px;line-height:1.32;font-weight:600;letter-spacing:-.02em;white-space:pre-line}
+.p{position:absolute;overflow:hidden;box-shadow:0 30px 70px #0009}.p canvas,.p img{display:block;width:100%;height:auto!important}
+.bar{position:absolute;left:0;right:0;font-weight:500;display:flex}.bar i{font-style:normal}.bar i:last-child{margin-left:auto}
+.t{position:absolute;font-size:34px;color:#cbbda5}
+.t8{width:1600px;height:2560px}.g{width:1024px;height:500px}
+</style><body><script type=module>
+// 스토어 그림. 앱이 짠 판(android/app/build/press)과 앱의 셰이더로 찍고 제목만 얹는다
+import {print} from '/press.js';
+await document.fonts.load('600 40px S','가');await document.fonts.load('300 40px S','2');
+const M={l:[.02,.05],h:.42,lamp:0,p:[.955,.935,.89],s:[1.06,1.0,.90],d:[.69,.71,.76]},N={l:[.62,-.02],h:.75,lamp:0,p:[.955,.94,.905],s:[1.04,1.02,.98],d:[.70,.73,.77]},
+D={l:[1.02,.30],h:.32,lamp:0,p:[.95,.92,.87],s:[1.10,.86,.62],d:[.60,.53,.59]},L={l:[.60,.40],h:.40,lamp:1,p:[.93,.89,.82],s:[1.02,.82,.58],d:[.10,.10,.14]};
+const ACT={ko:['해설','간직하기','보내기','지난 장'],en:['Note','Keep','Send','Past pages']};
+// WebGL 은 한 쪽에 16개까지만 살아 있어, 찍는 대로 2D 로 옮기고 놓아준다
+const proof=(im,v,dp)=>{const g=print(im,v,dp,0),c=document.createElement('canvas');c.width=g.width;c.height=g.height;c.getContext('2d').drawImage(g,0,0);g.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext();g.remove();return c};
+const load=async n=>{const im=new Image();im.src='/build/'+n+'.png';await im.decode();return im};
+const slide=(id,title,cls='')=>{const s=document.createElement('div');s.className='s '+cls;s.id=id;document.body.append(s);if(title){const h=document.createElement('h1');h.textContent=title;s.append(h)}return s};
+/** 앱 화면 한 장: 판을 찍고 아래 단추 줄을 앱과 같은 자리에 둔다 */
+const page=async(s,name,v,x,y,w,{h,lang,dp=2.625,shift=0}={})=>{const im=await load(name),k=w/im.width,b=document.createElement('div');b.className='p';b.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h??im.height*k}px`;
+ const c=proof(im,v,dp);c.style.marginTop=-shift*k+'px';b.append(c);
+ if(lang){const r=document.createElement('div'),u=dp*k;r.className='bar';r.style.cssText=`bottom:${26*u}px;padding:0 ${32*u}px;font-size:${14*u}px;gap:${22*u}px;color:${v.lamp?'#e9d6b4':'#1f1d21'}`;for(const a of ACT[lang]){const i=document.createElement('i');i.textContent=a;r.append(i)}b.append(r)}
+ s.append(b);return b};
+const flat=async(s,name,x,y,w,h)=>{const b=document.createElement('div');b.className='p';b.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;b.append(await load(name));s.append(b)};
+const T={ko:{one:'하루에 한 장,\n문장 하나를 펼칩니다',two:'빛을 끌면\n눌러 찍은 자국이 드러납니다',three:'창으로 드는 빛은\n지금 시각을 따라갑니다',four:'번역 아래에 원문과\n책, 장을 적었습니다',five:'지난 장을\n다시 펼쳐 봅니다',times:['오전 8시','낮 12시','밤 10시'],a:'an-learn-ko',b:'cg-melon-ko',c:'yun-star-ko',d:'st-64-ko',shelf:'shelf'},
+ en:{one:'One page a day,\none line to read',two:'Drag the light and\nthe pressed letters stand out',three:'Light from the window\nfollows the time of day',four:'Each page names\nthe book and chapter',five:'Look back through\npast pages',times:['8 am','Noon','10 pm'],a:'wa-drum-en',b:'wa-drum-en',c:'yun-lamp-en',d:'yun-lamp-en',shelf:'shelf-en'}};
+for(const [g,t] of Object.entries(T)){
+ await page(slide(g+'-1',t.one),t.a,M,180,330,720,{lang:g});
+ await page(slide(g+'-2',t.two),t.b,{...D,l:[.88,.34],h:.28},0,360,g=='ko'?1240:1120,{h:1560,shift:540});
+ // 한 장을 셋으로 나눠 아침, 낮, 밤의 빛을 나란히 보인다
+ const s=slide(g+'-3',t.three),im=await load(t.c),k=990/im.width,b=document.createElement('div');b.className='p';b.style.cssText='left:45px;top:400px;width:990px;height:1290px';s.append(b);
+ for(const [i,v] of [M,N,L].entries()){const d=document.createElement('div'),c=proof(im,v,2.625);d.style.cssText=`position:absolute;overflow:hidden;left:${i*330}px;top:0;width:330px;height:100%`;c.style.cssText=`position:absolute;width:990px;left:${-i*330}px;top:${-90*k}px`;d.append(c);b.append(d);
+  const e=document.createElement('div');e.className='t';e.textContent=t.times[i];e.style.cssText=`left:${45+i*330}px;top:1722px;width:330px;text-align:center`;s.append(e)}
+ await page(slide(g+'-4',t.four),t.d,N,70,360,940,{h:1560,shift:540});
+ await flat(slide(g+'-5',t.five),t.shelf,140,340,800,1580);
+}
+{const s=slide('ko-6','홈 화면 위젯과\n그림으로 보내기');await page(s,'widget',M,110,370,860,{dp:2.6});await page(s,'card',L,220,840,640,{dp:2.6})}
+await page(slide('tablet-1','','t8'),'tablet',D,0,0,1600,{lang:'ko',dp:2.5});await page(slide('tablet-2','','t8'),'tablet',L,0,0,1600,{lang:'ko',dp:2.5});
+// 대표 그림 1024x500: 글자만 눌러 찍는다
+for(const [g,big,small] of [['ko','하루 한 장','Lumina Daily'],['en','One page a day','Lumina Daily']]){
+ const W=2048,H=1000,mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';x.textBaseline='alphabetic';return x},x=mk(),sz=g=='ko'?300:230;
+ const put=(col,blur)=>{x.fillStyle=col;x.filter=blur?`blur(${blur}px)`:'none';x.font=`600 ${sz}px S`;x.letterSpacing='-6px';x.fillText(big,150,600);x.font='500 62px S';x.letterSpacing='0px';x.fillText(small,162,770)};put('#f00',0);put('#0f0',5);
+ const s=slide(g+'-feature','','g'),c=proof(x.canvas,{l:[.80,.10],h:.30,lamp:0,p:[.95,.92,.87],s:[1.10,.90,.68],d:[.62,.56,.58]},5);c.style.width='1024px';s.append(c)}
+document.title='ready';
+</script>
