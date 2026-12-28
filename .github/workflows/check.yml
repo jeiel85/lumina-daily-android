@@ -50,7 +50,9 @@ jobs:
           target: google_apis
           profile: pixel_6
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
-          script: bash tools/smoke.sh android/app/build/outputs/apk/release/app-release.apk shots
+          script: |
+            bash tools/update.sh android/app/build/outputs/apk/release/app-release.apk shots
+            bash tools/smoke.sh android/app/build/outputs/apk/release/app-release.apk shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:
