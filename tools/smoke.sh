@@ -28,5 +28,5 @@ tap Keep; shot 5-kept
 tap "Past pages"; shot 6-shelf; tap Settings; shot 7-settings; alive "설정"
 tap "Daily reminder"; shot 8-reminder; home
 tap Send; sleep 4; shot 9-send; alive "보내기"
-adb logcat -d | grep -E "그림을 찍지 못해|paper (shader|program)" && { echo "::error::GL 로 찍지 못했다"; exit 1; } || true
+adb logcat -d | grep -E "그림을 찍지 못해|(paper|grain) (shader|program)" && { echo "::error::GL 로 찍지 못했다"; exit 1; } || true
 adb logcat -d -b crash | grep -A20 "$PKG" && exit 1 || echo "문제 없음"

@@ -12,7 +12,7 @@ android {
         applicationId "com.jeiel85.luminadaily"
         minSdk 24
         targetSdk 36
-        versionCode 36
+        versionCode 37
         versionName "2.0.0"
     }
     signingConfigs {
