@@ -1,364 +1,61 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lumina Daily — 매일 당신을 위한 명언</title>
-    <meta name="description" content="매일 아침 엄선된 명언과 해설을 배달합니다. 1,800개 명언 풀, 9가지 테마, 4개 언어를 지원하는 Android 앱." />
-    <link rel="canonical" href="https://jeiel85.github.io/lumina-daily-android/" />
-    <meta name="theme-color" content="#0a0a0a" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumina Daily · 하루 한 장, 종이에 눌러 찍은 문장 하나를 펼치는 Android 앱</title>
+<meta name="description" content="하루 한 장, 종이에 눌러 찍은 문장 하나를 펼치는 Android 앱">
+<link rel="canonical" href="https://jeiel85.github.io/lumina-daily-android/">
+<link rel="icon" href="icon.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lumina Daily">
+<meta property="og:description" content="하루 한 장, 종이에 눌러 찍은 문장 하나를 펼치는 Android 앱">
+<meta property="og:url" content="https://jeiel85.github.io/lumina-daily-android/">
+<meta property="og:image" content="https://jeiel85.github.io/lumina-daily-android/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e9b877">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--key:#e9b877;--on:#2a1a10;--bg:#f6ead9;--ink:#2a1f18;--card:#fff8ec;--acc:#8a4a1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2{font-family:"Gowun Batang","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+header,section,footer{padding:clamp(40px,6vw,84px) max(6vw,20px)}
+header>div,section>div,footer>div{max-width:1120px;margin:auto}
+header{background:var(--key);color:var(--on)}
+h1{font-size:clamp(38px,6.6vw,76px)}
+.en{margin:12px 0 20px;font-size:19px;font-weight:600}
+.lead{font-size:clamp(17px,1.7vw,20px);max-width:33em;margin:0 0 28px}
+.cap{font-size:14px;margin:10px 0 0}
+nav a{display:inline-block;padding:12px 22px;margin:0 8px 8px 0;border:2px solid var(--on);border-radius:10px;color:var(--on);text-decoration:none;font-weight:700}
+nav .go{background:var(--on);color:#e9b877}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+img,svg{display:block;max-width:100%;height:auto}
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Lumina Daily" />
-    <meta property="og:title" content="Lumina Daily — 매일 당신을 위한 명언" />
-    <meta property="og:description" content="매일 아침 엄선된 명언과 해설을 배달합니다. 1,800개 명언 풀, 9가지 테마, 4개 언어." />
-    <meta property="og:url" content="https://jeiel85.github.io/lumina-daily-android/" />
-    <meta property="og:image" content="https://jeiel85.github.io/lumina-daily-android/og-image.png" />
-    <meta property="og:image:width" content="1024" />
-    <meta property="og:image:height" content="500" />
-    <meta property="og:locale" content="ko_KR" />
-    <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:locale:alternate" content="ja_JP" />
-    <meta property="og:locale:alternate" content="zh_CN" />
 
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Lumina Daily — 매일 당신을 위한 명언" />
-    <meta name="twitter:description" content="매일 아침 엄선된 명언과 해설을 배달합니다." />
-    <meta name="twitter:image" content="https://jeiel85.github.io/lumina-daily-android/og-image.png" />
-
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-    <link rel="apple-touch-icon" href="icon-192.png" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-    <style>
-      :root {
-        --bg: #0a0a0a;
-        --bg-2: #141414;
-        --fg: #fafafa;
-        --fg-2: #a1a1a1;
-        --accent: #f5c674;
-        --border: #262626;
-      }
-
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-
-      html { scroll-behavior: smooth; }
-
-      body {
-        font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        background: var(--bg);
-        color: var(--fg);
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-      }
-
-      a { color: inherit; text-decoration: none; }
-
-      .container {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-
-      header {
-        padding: 24px 0;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-weight: 700;
-        font-size: 1.1rem;
-      }
-
-      .brand img {
-        width: 32px;
-        height: 32px;
-        border-radius: 8px;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 24px;
-        font-size: 0.9rem;
-        color: var(--fg-2);
-      }
-
-      .nav-links a:hover { color: var(--fg); }
-
-      .hero {
-        padding: 96px 0 80px;
-        text-align: center;
-      }
-
-      .hero h1 {
-        font-size: clamp(2rem, 5vw, 3.5rem);
-        font-weight: 800;
-        line-height: 1.15;
-        letter-spacing: -0.02em;
-        margin-bottom: 24px;
-      }
-
-      .hero h1 .accent {
-        color: var(--accent);
-      }
-
-      .hero p.lede {
-        font-size: clamp(1rem, 2vw, 1.25rem);
-        color: var(--fg-2);
-        max-width: 640px;
-        margin: 0 auto 40px;
-      }
-
-      .cta-row {
-        display: flex;
-        gap: 16px;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 14px 28px;
-        border-radius: 12px;
-        font-weight: 600;
-        font-size: 1rem;
-        transition: transform 0.15s ease, background 0.15s ease;
-      }
-
-      .btn:hover { transform: translateY(-1px); }
-
-      .btn-primary {
-        background: var(--accent);
-        color: #0a0a0a;
-      }
-
-      .btn-primary:hover {
-        background: #ffd98a;
-      }
-
-      .btn-secondary {
-        background: transparent;
-        color: var(--fg);
-        border: 1px solid var(--border);
-      }
-
-      .btn-secondary:hover {
-        background: var(--bg-2);
-      }
-
-      .hero-note {
-        margin-top: 24px;
-        font-size: 0.85rem;
-        color: var(--fg-2);
-      }
-
-      .features {
-        padding: 80px 0;
-        border-top: 1px solid var(--border);
-      }
-
-      .section-title {
-        text-align: center;
-        font-size: clamp(1.5rem, 3vw, 2rem);
-        font-weight: 700;
-        margin-bottom: 16px;
-        letter-spacing: -0.01em;
-      }
-
-      .section-subtitle {
-        text-align: center;
-        color: var(--fg-2);
-        max-width: 560px;
-        margin: 0 auto 56px;
-      }
-
-      .feature-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 20px;
-      }
-
-      .feature-card {
-        background: var(--bg-2);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 28px 24px;
-      }
-
-      .feature-icon {
-        font-size: 1.5rem;
-        margin-bottom: 12px;
-      }
-
-      .feature-card h3 {
-        font-size: 1.05rem;
-        font-weight: 700;
-        margin-bottom: 8px;
-      }
-
-      .feature-card p {
-        font-size: 0.9rem;
-        color: var(--fg-2);
-        line-height: 1.6;
-      }
-
-      .download {
-        padding: 96px 0;
-        border-top: 1px solid var(--border);
-        text-align: center;
-      }
-
-      .download h2 {
-        font-size: clamp(1.5rem, 3vw, 2rem);
-        font-weight: 700;
-        margin-bottom: 16px;
-        letter-spacing: -0.01em;
-      }
-
-      .download p {
-        color: var(--fg-2);
-        margin-bottom: 32px;
-      }
-
-      footer {
-        padding: 40px 0 60px;
-        border-top: 1px solid var(--border);
-        font-size: 0.85rem;
-        color: var(--fg-2);
-      }
-
-      .footer-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-
-      .footer-links {
-        display: flex;
-        gap: 20px;
-      }
-
-      .footer-links a:hover { color: var(--fg); }
-
-      @media (max-width: 600px) {
-        .hero { padding: 64px 0 56px; }
-        .features, .download { padding: 64px 0; }
-        .nav-links { display: none; }
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="container nav">
-        <div class="brand">
-          <img src="icon-192.png" alt="Lumina Daily" />
-          <span>Lumina Daily</span>
-        </div>
-        <nav class="nav-links">
-          <a href="#features">기능</a>
-          <a href="#download">다운로드</a>
-          <a href="privacy-policy.html">개인정보처리방침</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <section class="hero">
-        <div class="container">
-          <h1>매일 한 줄, <span class="accent">당신만을 위한 빛</span></h1>
-          <p class="lede">
-            매일 아침 엄선된 명언과 해설을 배달합니다.<br />
-            1,800개 명언 풀 · 9가지 테마 · 4개 언어 지원.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.jeiel85.luminadaily" target="_blank" rel="noopener">
-              Google Play에서 받기
-            </a>
-            <a class="btn btn-secondary" href="#features">기능 살펴보기</a>
-          </div>
-          <p class="hero-note">Android 전용 · 무료</p>
-        </div>
-      </section>
-
-      <section class="features" id="features">
-        <div class="container">
-          <h2 class="section-title">하루를 여는 작은 의식</h2>
-          <p class="section-subtitle">Lumina Daily는 단순한 명언 앱이 아닙니다. 당신의 하루에 맞춘 한 줄의 빛입니다.</p>
-
-          <div class="feature-grid">
-            <div class="feature-card">
-              <div class="feature-icon">✨</div>
-              <h3>매일 한 번의 명언</h3>
-              <p>번들된 1,800개 명언 풀에서 오늘의 한 줄을 고르고, 같은 날에는 같은 명언을 유지합니다.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-icon">🎨</div>
-              <h3>감성 카드로 공유</h3>
-              <p>마음에 든 명언은 아름다운 이미지 카드로 만들어 SNS에 공유할 수 있습니다.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-icon">🌏</div>
-              <h3>4개 언어 지원</h3>
-              <p>한국어, English, 日本語, 简体中文 — 원하는 언어로 매일 만나보세요.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-icon">🔔</div>
-              <h3>매일 아침 알림</h3>
-              <p>원하는 시간에 오늘의 명언을 받아보고, 알림 시간은 하루 한 번만 신중하게 바꿀 수 있습니다.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-icon">📚</div>
-              <h3>9가지 테마</h3>
-              <p>동기부여, 위로, 유머, 성공, 비즈니스, 사랑, 철학, 지혜, 인생 — 그날의 마음에 맞춰 고르세요.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-icon">🔒</div>
-              <h3>가벼움과 사생활</h3>
-              <p>가벼운 앱, 최소한의 권한. 당신의 데이터를 광고에 팔지 않습니다.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="download" id="download">
-        <div class="container">
-          <h2>지금 시작하세요</h2>
-          <p>Android에서 무료로 받아보실 수 있습니다.</p>
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.jeiel85.luminadaily" target="_blank" rel="noopener">
-            Google Play에서 받기
-          </a>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container footer-row">
-        <div>© 2026 Lumina Daily</div>
-        <div class="footer-links">
-          <a href="privacy-policy.html">개인정보처리방침</a>
-          <a href="https://github.com/jeiel85/lumina-daily-android" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </footer>
-  </body>
+.v{margin-top:clamp(20px,3vw,40px)}.v img{width:100%;border-radius:14px}
+h2{font-size:clamp(27px,3.4vw,40px);margin-bottom:26px}
+.shot{padding-bottom:0}.shot>div{overflow-x:auto}.shot img{width:100%;min-width:820px;border-radius:14px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}figcaption{margin-top:10px}
+.qr{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}.qr img{width:100%;background:#fff;image-rendering:pixelated}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+li{background:var(--card);border-radius:14px;padding:22px 24px}li p{margin:0}h3{margin:0 0 6px;font-size:19px;color:var(--acc)}
+.note{margin:26px 0 0;font-size:15.5px;max-width:46em}.note a{color:inherit}
+footer{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}footer a{color:inherit}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0 0 30px}dt{font-size:14px;opacity:.8}dd{margin:2px 0 0;font-weight:700}
+footer p{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+@media(max-width:760px){header>div,.gal,.qr,ul{grid-template-columns:minmax(0,1fr)!important}dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div><div class="t"><h1>Lumina Daily</h1><p class="en">하루 한 장, 종이에 눌러 찍은 문장</p><p class="lead">손가락으로 빛을 끌면 글자의 요철이 드러나고, 창으로 드는 빛은 실제 시각을 따라 바뀝니다.</p><nav><a class="go" href="https://github.com/jeiel85/lumina-daily-android">GitHub에서 보기</a></nav></div><div class="v"><img src="hero.jpg" width="1024" height="500" alt="Lumina Daily 화면"></div></div></header>
+<main>
+<section class="shot"><div><img src="screens.jpg" width="2780" height="960" alt="오늘의 장, 빛을 끈 모습, 시각별 빛, 원문, 지난 장"></div></section><section><div><h2>한 장에 담긴 것</h2><ul><li><h3>문장 하나</h3><p>저작권이 끝난 책에서만 고르고 책과 장을 밝힙니다. 번역 아래에 원문을 함께 적습니다.</p></li><li><h3>움직이는 빛</h3><p>아침, 낮, 밤의 빛이 다르게 듭니다. 끌어서 빛을 옮기면 눌린 자국이 보입니다.</p></li><li><h3>지난 장</h3><p>지나간 날의 문장을 다시 펼치고, 마음에 드는 장은 간직합니다.</p></li><li><h3>알림과 위젯</h3><p>하루 한 번 알림을 받고 홈 화면 위젯으로 봅니다. 그날의 장은 그림으로 보낼 수 있습니다.</p></li></ul></div></section>
+</main>
+<footer><div>
+<dl><div><dt>종류</dt><dd>하루 한 문장</dd></div><div><dt>기기</dt><dd>Android</dd></div><div><dt>언어</dt><dd>한국어, English, 日本語, 简体中文</dd></div><div><dt>만든 방법</dt><dd>Kotlin, 셰이더로 그린 종이</dd></div></dl>
+<p><a href="https://github.com/jeiel85/lumina-daily-android">소스 저장소</a><a href="privacy-policy.html">개인정보처리방침</a><a href="https://github.com/jeiel85/lumina-daily-android/releases">릴리스</a><a href="https://jeiel85.github.io/ko/">EL Studio의 다른 프로젝트</a></p>
+</div></footer>
+</body>
 </html>

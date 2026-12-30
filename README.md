@@ -1,9 +1,15 @@
-# Lumina Daily
+# Lumina Daily — 하루 한 장, 종이에 눌러 찍은 문장
+
+![하루 한 장](store-screenshots/2.0/ko-feature.png)
 
 하루 한 장, 종이에 눌러 찍은 문장 하나를 펼치는 Android 앱입니다. 손가락으로 빛을 끌면 글자의 요철이 드러나고, 창으로 드는 빛은 실제 시각을 따라 바뀝니다.
 
 - 패키지: `com.jeiel85.luminadaily` · 언어: 한국어, English, 日本語, 简体中文
 - [소개 페이지](https://jeiel85.github.io/lumina-daily-android/) · [개인정보처리방침](https://jeiel85.github.io/lumina-daily-android/privacy-policy.html)
+
+| 오늘의 장 | 빛을 끈 모습 | 지난 장 |
+|---|---|---|
+| <img src="store-screenshots/2.0/ko-1.png" width="220" alt="오늘의 장"> | <img src="store-screenshots/2.0/ko-2.png" width="220" alt="빛을 끌어 자국이 드러난 문장"> | <img src="store-screenshots/2.0/ko-5.png" width="220" alt="지난 장 목록"> |
 
 ## 글
 
