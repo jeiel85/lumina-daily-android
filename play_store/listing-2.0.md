@@ -1,4 +1,4 @@
-# Play 스토어 등록정보 2.0 (정식 출시할 때 올림, 아직 올리지 않음)
+# Play 스토어 등록정보 2.0 (2027-01-01 정식 출시와 함께 제출)
 
 그림은 `store-screenshots/2.0`에 있고 `python art/store/make.py`로 다시 만듭니다.
 
